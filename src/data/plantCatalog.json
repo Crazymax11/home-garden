@@ -1,0 +1,150 @@
+[
+  {
+    "id": "zamiokulkas",
+    "nameRu": "Замиокулькас",
+    "defaultWateringFrequencyDays": 20,
+    "defaultWateringVolume": "умеренный",
+    "roomHintsRu": ["кабинет"],
+    "careNotesRu": "Ориентир полива: 1 раз в 14-20 дней. Перед поливом проверяйте просушку грунта.",
+    "warningNotesRu": "Безопаснее немного недолить, чем перелить."
+  },
+  {
+    "id": "aglaonema",
+    "nameRu": "Аглаонема",
+    "defaultWateringFrequencyDays": 10,
+    "defaultWateringVolume": "умеренный",
+    "roomHintsRu": ["кабинет"],
+    "careNotesRu": "Ориентир полива: 1 раз в 7-10 дней."
+  },
+  {
+    "id": "epipremnum",
+    "nameRu": "Эпипремнум",
+    "defaultWateringFrequencyDays": 9,
+    "defaultWateringVolume": "умеренный",
+    "roomHintsRu": ["кабинет", "спальня"],
+    "careNotesRu": "Ориентир полива: 1 раз в 7-9 дней."
+  },
+  {
+    "id": "hedera",
+    "nameRu": "Хедера",
+    "defaultWateringFrequencyDays": 7,
+    "defaultWateringVolume": "умеренный",
+    "roomHintsRu": ["кабинет"],
+    "careNotesRu": "Ориентир полива: 1 раз в 5-7 дней."
+  },
+  {
+    "id": "calathea-sanderiana",
+    "nameRu": "Калатея сандериана",
+    "defaultWateringFrequencyDays": 6,
+    "defaultWateringVolume": "умеренный",
+    "roomHintsRu": ["кабинет, на окне"],
+    "careNotesRu": "Ориентир полива: 1 раз в 4-6 дней."
+  },
+  {
+    "id": "dracaena-marginata",
+    "nameRu": "Драцена маргината",
+    "defaultWateringFrequencyDays": 10,
+    "defaultWateringVolume": "умеренный",
+    "roomHintsRu": ["детская"],
+    "careNotesRu": "Ориентир полива: 1 раз в 7-10 дней."
+  },
+  {
+    "id": "diffenbachia",
+    "nameRu": "Диффенбахия",
+    "defaultWateringFrequencyDays": 9,
+    "defaultWateringVolume": "умеренный",
+    "roomHintsRu": ["зал, на подоконнике"],
+    "careNotesRu": "Ориентир полива: 1 раз в 7-9 дней."
+  },
+  {
+    "id": "schefflera",
+    "nameRu": "Шеффлера",
+    "defaultWateringFrequencyDays": 8,
+    "defaultWateringVolume": "умеренно-обильный",
+    "roomHintsRu": ["зал, на подоконнике"],
+    "careNotesRu": "Ориентир полива: 1 раз в 6-8 дней."
+  },
+  {
+    "id": "philodendron",
+    "nameRu": "Филодендрон",
+    "defaultWateringFrequencyDays": 9,
+    "defaultWateringVolume": "умеренный",
+    "roomHintsRu": ["зал, на подоконнике"],
+    "careNotesRu": "Ориентир полива: 1 раз в 7-9 дней."
+  },
+  {
+    "id": "kalanchoe",
+    "nameRu": "Каланхоэ",
+    "defaultWateringFrequencyDays": 10,
+    "defaultWateringVolume": "умеренный",
+    "roomHintsRu": ["зал, на подоконнике"],
+    "careNotesRu": "Ориентир полива: 1 раз в 7-10 дней. Перед поливом проверяйте просушку грунта.",
+    "warningNotesRu": "Безопаснее немного недолить, чем перелить."
+  },
+  {
+    "id": "yucca-enkel",
+    "nameRu": "Юкка Энкель",
+    "defaultWateringFrequencyDays": 14,
+    "defaultWateringVolume": "умеренный",
+    "roomHintsRu": ["зал, рядом с окном"],
+    "careNotesRu": "Ориентир полива: 1 раз в 10-14 дней. Перед поливом проверяйте просушку грунта.",
+    "warningNotesRu": "Безопаснее немного недолить, чем перелить."
+  },
+  {
+    "id": "schefflera-large",
+    "nameRu": "Шеффлера большая",
+    "defaultWateringFrequencyDays": 9,
+    "defaultWateringVolume": "обильный",
+    "roomHintsRu": ["зал, рядом с окном"],
+    "careNotesRu": "Ориентир полива: 1 раз в 7-9 дней."
+  },
+  {
+    "id": "fatsia-japonica",
+    "nameRu": "Фатсия японская",
+    "defaultWateringFrequencyDays": 7,
+    "defaultWateringVolume": "умеренный",
+    "roomHintsRu": ["зал"],
+    "careNotesRu": "Ориентир полива: 1 раз в 5-7 дней."
+  },
+  {
+    "id": "spathiphyllum",
+    "nameRu": "Спатифиллум",
+    "defaultWateringFrequencyDays": 6,
+    "defaultWateringVolume": "обильный",
+    "roomHintsRu": ["зал, у окна"],
+    "careNotesRu": "Ориентир полива: 1 раз в 4-6 дней."
+  },
+  {
+    "id": "howea",
+    "nameRu": "Ховея",
+    "defaultWateringFrequencyDays": 9,
+    "defaultWateringVolume": "умеренный",
+    "roomHintsRu": ["прихожая"],
+    "careNotesRu": "Ориентир полива: 1 раз в 7-9 дней."
+  },
+  {
+    "id": "ficus-benjamina",
+    "nameRu": "Фикус Бенджамина",
+    "defaultWateringFrequencyDays": 10,
+    "defaultWateringVolume": "обильный",
+    "roomHintsRu": ["спальня"],
+    "careNotesRu": "Ориентир полива: 1 раз в 7-10 дней."
+  },
+  {
+    "id": "anthurium",
+    "nameRu": "Антуриум",
+    "defaultWateringFrequencyDays": 7,
+    "defaultWateringVolume": "умеренный",
+    "roomHintsRu": ["спальня, около окна"],
+    "careNotesRu": "Ориентир полива: 1 раз в 5-7 дней."
+  },
+  {
+    "id": "yucca",
+    "nameRu": "Юкка",
+    "defaultWateringFrequencyDays": 14,
+    "defaultWateringVolume": "умеренный",
+    "roomHintsRu": ["спальня, на окне", "кухня, на окне"],
+    "careNotesRu": "Ориентир полива: 1 раз в 10-14 дней. Перед поливом проверяйте просушку грунта.",
+    "warningNotesRu": "Безопаснее немного недолить, чем перелить."
+  }
+]

@@ -1,0 +1,210 @@
+[
+  {
+    "id": "seed-zamiokulkas-kabinet",
+    "name": "Замиокулькас",
+    "place": "кабинет",
+    "wateringFrequencyDays": 20,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "zamiokulkas"
+  },
+  {
+    "id": "seed-aglaonema-kabinet",
+    "name": "Аглаонема",
+    "place": "кабинет",
+    "wateringFrequencyDays": 10,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "aglaonema"
+  },
+  {
+    "id": "seed-epipremnum-kabinet-1",
+    "name": "Эпипремнум №1",
+    "place": "кабинет",
+    "wateringFrequencyDays": 9,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "epipremnum"
+  },
+  {
+    "id": "seed-epipremnum-kabinet-2",
+    "name": "Эпипремнум №2",
+    "place": "кабинет",
+    "wateringFrequencyDays": 9,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "epipremnum"
+  },
+  {
+    "id": "seed-hedera-kabinet",
+    "name": "Хедера",
+    "place": "кабинет",
+    "wateringFrequencyDays": 7,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "hedera"
+  },
+  {
+    "id": "seed-calathea-sanderiana-kabinet-window",
+    "name": "Калатея сандериана",
+    "place": "кабинет, на окне",
+    "wateringFrequencyDays": 6,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "calathea-sanderiana"
+  },
+  {
+    "id": "seed-dracaena-marginata-detskaya",
+    "name": "Драцена маргината",
+    "place": "детская",
+    "wateringFrequencyDays": 10,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "dracaena-marginata"
+  },
+  {
+    "id": "seed-diffenbachia-zal-window-1",
+    "name": "Диффенбахия №1",
+    "place": "зал, на подоконнике",
+    "wateringFrequencyDays": 9,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "diffenbachia"
+  },
+  {
+    "id": "seed-diffenbachia-zal-window-2",
+    "name": "Диффенбахия №2",
+    "place": "зал, на подоконнике",
+    "wateringFrequencyDays": 9,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "diffenbachia"
+  },
+  {
+    "id": "seed-schefflera-zal-window-1",
+    "name": "Шеффлера №1",
+    "place": "зал, на подоконнике",
+    "wateringFrequencyDays": 8,
+    "wateringVolume": "умеренно-обильный",
+    "catalogFlowerId": "schefflera"
+  },
+  {
+    "id": "seed-schefflera-zal-window-2",
+    "name": "Шеффлера №2",
+    "place": "зал, на подоконнике",
+    "wateringFrequencyDays": 8,
+    "wateringVolume": "умеренно-обильный",
+    "catalogFlowerId": "schefflera"
+  },
+  {
+    "id": "seed-philodendron-zal-window-1",
+    "name": "Филодендрон №1",
+    "place": "зал, на подоконнике",
+    "wateringFrequencyDays": 9,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "philodendron"
+  },
+  {
+    "id": "seed-philodendron-zal-window-2",
+    "name": "Филодендрон №2",
+    "place": "зал, на подоконнике",
+    "wateringFrequencyDays": 9,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "philodendron"
+  },
+  {
+    "id": "seed-kalanchoe-zal-window",
+    "name": "Каланхоэ",
+    "place": "зал, на подоконнике",
+    "wateringFrequencyDays": 10,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "kalanchoe"
+  },
+  {
+    "id": "seed-yucca-enkel-zal-near-window",
+    "name": "Юкка Энкель",
+    "place": "зал, рядом с окном",
+    "wateringFrequencyDays": 14,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "yucca-enkel"
+  },
+  {
+    "id": "seed-schefflera-large-zal-near-window",
+    "name": "Шеффлера большая",
+    "place": "зал, рядом с окном",
+    "wateringFrequencyDays": 9,
+    "wateringVolume": "обильный",
+    "catalogFlowerId": "schefflera-large"
+  },
+  {
+    "id": "seed-fatsia-japonica-zal",
+    "name": "Фатсия японская",
+    "place": "зал",
+    "wateringFrequencyDays": 7,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "fatsia-japonica"
+  },
+  {
+    "id": "seed-spathiphyllum-zal-window",
+    "name": "Спатифиллум",
+    "place": "зал, у окна",
+    "wateringFrequencyDays": 6,
+    "wateringVolume": "обильный",
+    "catalogFlowerId": "spathiphyllum"
+  },
+  {
+    "id": "seed-howea-hallway",
+    "name": "Ховея",
+    "place": "прихожая",
+    "wateringFrequencyDays": 9,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "howea"
+  },
+  {
+    "id": "seed-ficus-benjamina-bedroom-1",
+    "name": "Фикус Бенджамина №1",
+    "place": "спальня",
+    "wateringFrequencyDays": 10,
+    "wateringVolume": "обильный",
+    "catalogFlowerId": "ficus-benjamina"
+  },
+  {
+    "id": "seed-ficus-benjamina-bedroom-2",
+    "name": "Фикус Бенджамина №2",
+    "place": "спальня",
+    "wateringFrequencyDays": 10,
+    "wateringVolume": "обильный",
+    "catalogFlowerId": "ficus-benjamina"
+  },
+  {
+    "id": "seed-anthurium-bedroom-window",
+    "name": "Антуриум",
+    "place": "спальня, около окна",
+    "wateringFrequencyDays": 7,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "anthurium"
+  },
+  {
+    "id": "seed-yucca-bedroom-window",
+    "name": "Юкка",
+    "place": "спальня, на окне",
+    "wateringFrequencyDays": 14,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "yucca"
+  },
+  {
+    "id": "seed-epipremnum-bedroom-wardrobe",
+    "name": "Эпипремнум",
+    "place": "спальня, на шкафу",
+    "wateringFrequencyDays": 9,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "epipremnum"
+  },
+  {
+    "id": "seed-yucca-kitchen-window-1",
+    "name": "Юкка на кухне №1",
+    "place": "кухня, на окне",
+    "wateringFrequencyDays": 14,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "yucca"
+  },
+  {
+    "id": "seed-yucca-kitchen-window-2",
+    "name": "Юкка на кухне №2",
+    "place": "кухня, на окне",
+    "wateringFrequencyDays": 14,
+    "wateringVolume": "умеренный",
+    "catalogFlowerId": "yucca"
+  }
+]

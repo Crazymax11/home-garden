@@ -1,0 +1,405 @@
+:root {
+  color: #172114;
+  background: #f6f7ef;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --bg: #f6f7ef;
+  --card: #ffffff;
+  --ink: #172114;
+  --muted: #687465;
+  --primary: #2f6f3e;
+  --primary-ink: #ffffff;
+  --accent: #e8f3df;
+  --danger: #a94624;
+  --border: #dde5d7;
+  --shadow: 0 16px 40px rgba(36, 59, 32, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+}
+
+button.secondary {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+button.danger {
+  background: #f8e7df;
+  color: var(--danger);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  margin: 0 auto;
+  max-width: 1120px;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.app-header {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.brand h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1;
+  margin: 0;
+}
+
+.brand p {
+  color: var(--muted);
+  margin: 0.35rem 0 0;
+}
+
+.nav {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+}
+
+.nav a {
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 700;
+  padding: 0.65rem 0.9rem;
+}
+
+.nav a.active {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.two-column {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+}
+
+.card h2,
+.card h3 {
+  margin-top: 0;
+}
+
+.section-header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  margin: 0;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  padding: 0.75rem;
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.list-item {
+  background: #fbfcf8;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 0.85rem;
+}
+
+.list-item header {
+  align-items: flex-start;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.list-item h3 {
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.success-message {
+  background: #e6f5df;
+  border: 1px solid #b9ddb0;
+  border-radius: 0.85rem;
+  color: #2f6f3e;
+  font-weight: 700;
+  padding: 0.75rem;
+}
+
+.monthly-overview {
+  overflow: hidden;
+}
+
+.month-controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.month-controls strong {
+  min-width: 8.5rem;
+  text-align: center;
+}
+
+.month-grid {
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.weekday {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.month-day {
+  align-items: center;
+  aspect-ratio: 1;
+  background: #fbfcf8;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  font-weight: 800;
+  gap: 0.15rem;
+  justify-content: center;
+  min-width: 0;
+  padding: 0.25rem;
+}
+
+.month-day.outside-month {
+  color: #aab4a7;
+  opacity: 0.7;
+}
+
+.month-day.today {
+  border-color: var(--primary);
+}
+
+.month-day.selected {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.month-day.has-events {
+  background: #eef8e8;
+}
+
+.day-mark {
+  color: var(--primary);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.selected-day-summary {
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.selected-day-summary h3 {
+  margin: 0 0 0.75rem;
+}
+
+.compact-watering-list {
+  display: grid;
+  gap: 0.5rem;
+  max-height: 18rem;
+  overflow: auto;
+}
+
+.compact-watering-item {
+  align-items: flex-start;
+  background: #fbfcf8;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+  padding: 0.65rem;
+}
+
+.compact-watering-item p {
+  margin: 0.2rem 0 0;
+}
+
+.status {
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.55rem;
+}
+
+.status.planned {
+  background: #eaf2ff;
+  color: #24548e;
+}
+
+.status.completed {
+  background: #e6f5df;
+  color: #2f6f3e;
+}
+
+.status.warning {
+  background: #fff0d6;
+  color: #895b11;
+}
+
+.empty {
+  border: 1px dashed var(--border);
+  border-radius: 1rem;
+  color: var(--muted);
+  padding: 1rem;
+  text-align: center;
+}
+
+.calendar-days {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.day-group {
+  border-left: 4px solid var(--primary);
+  padding-left: 0.75rem;
+}
+
+.warning-card {
+  border-color: #f5c36b;
+  background: #fffaf0;
+}
+
+@media (max-width: 780px) {
+  .app-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nav {
+    border-radius: 1rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .nav a {
+    text-align: center;
+  }
+
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .month-controls {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .month-controls strong {
+    order: -1;
+    text-align: left;
+    width: 100%;
+  }
+
+  .month-day {
+    border-radius: 0.65rem;
+    font-size: 0.9rem;
+  }
+
+  .compact-watering-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
