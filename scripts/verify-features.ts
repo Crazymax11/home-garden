@@ -27,8 +27,13 @@ import {
   WATERING_VOLUME_GUIDE
 } from '../src/services/wateringVolumeHelp';
 import { activeSeasonLabel, resolvePlantFrequencyOnDate } from '../src/services/plantWateringUtils';
+import {
+  computeNextWateringDate,
+  inferLastWateredFromSoilMoisture,
+  resolveCalibrationLastWateredDate
+} from '../src/services/calibrationService';
 import { DEFAULT_CARE_CONDITIONS, type Plant, type WateringEvent } from '../src/types/watering';
-import { todayIso } from '../src/services/dateService';
+import { addDaysIso, todayIso } from '../src/services/dateService';
 
 let passed = 0;
 let failed = 0;
@@ -161,6 +166,35 @@ const wet = estimateWateringSchedule(
   { ...DEFAULT_CARE_CONDITIONS, drainage: 'tray_standing' }
 );
 ok('tray_standing увеличивает интервал', wet.summerFrequencyDays >= dry.summerFrequencyDays);
+
+console.log('\n=== Калибровка по влажности ===');
+const calPlant = makePlant({ summerWateringFrequencyDays: 10, winterWateringFrequencyDays: 14 });
+const ref = '2026-07-15';
+ok(
+  'needs_water → полив сегодня',
+  computeNextWateringDate(calPlant, inferLastWateredFromSoilMoisture(calPlant, 'needs_water', ref)) === ref
+);
+ok(
+  'wet → полив через интервал',
+  computeNextWateringDate(calPlant, inferLastWateredFromSoilMoisture(calPlant, 'wet', ref)) ===
+    addDaysIso(ref, 10)
+);
+ok(
+  'resolve known-date entry',
+  resolveCalibrationLastWateredDate(calPlant, {
+    plantId: calPlant.id,
+    mode: 'known-date',
+    lastWateredDate: '2026-07-01'
+  }) === '2026-07-01'
+);
+ok(
+  'resolve soil-check entry',
+  resolveCalibrationLastWateredDate(calPlant, {
+    plantId: calPlant.id,
+    mode: 'soil-check',
+    soilMoisture: 'needs_water'
+  }) === addDaysIso(ref, -10)
+);
 
 console.log(`\n=== Итого: ${passed} passed, ${failed} failed ===\n`);
 process.exit(failed > 0 ? 1 : 0);
