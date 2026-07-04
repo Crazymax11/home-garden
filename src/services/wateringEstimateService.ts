@@ -120,7 +120,11 @@ function adjustVolume(baseVolume: string, conditions: PlantCareConditions): Wate
   return VOLUME_LEVELS[index];
 }
 
-function volumeToIndex(volume: string): number {
+function volumeToIndex(volume: string | undefined): number {
+  if (!volume?.trim()) {
+    return 1;
+  }
+
   const normalized = volume.trim().toLowerCase();
   const aliases: Record<string, number> = {
     скудный: 0,

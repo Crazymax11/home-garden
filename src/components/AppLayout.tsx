@@ -15,6 +15,7 @@ export function AppLayout() {
           <NavLink to="/calendar">Календарь</NavLink>
           <NavLink to="/trip">Отъезд</NavLink>
           <NavLink to="/plants">Растения</NavLink>
+          <NavLink to="/settings">Настройки</NavLink>
         </nav>
       </header>
       <Outlet />

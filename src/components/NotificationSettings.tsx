@@ -12,7 +12,12 @@ import {
   setNotificationHour
 } from '../services/notificationSettingsService';
 
-export function NotificationSettings() {
+interface NotificationSettingsProps {
+  /** Без внешней карточки — для страницы настроек */
+  embedded?: boolean;
+}
+
+export function NotificationSettings({ embedded = false }: NotificationSettingsProps) {
   const [enabled, setEnabled] = useState(true);
   const [hour, setHour] = useState(9);
   const [permission, setPermission] = useState<NotificationPermissionState>('unsupported');
@@ -88,9 +93,13 @@ export function NotificationSettings() {
           ? 'Нужно разрешение на уведомления'
           : 'В браузере напоминания ограничены — для телефона установите APK';
 
+  const Wrapper = embedded ? 'div' : 'section';
+  const wrapperClass = embedded ? 'notification-settings embedded' : 'card notification-settings';
+
   return (
-    <section className="card notification-settings">
-      <h2>Напоминания</h2>
+    <Wrapper className={wrapperClass}>
+      {!embedded && <h2>Напоминания</h2>}
+      {embedded && <h3>Напоминания о поливе</h3>}
       <p className="muted">
         В день полива пришлём уведомление: «Не забудьте полить цветы» со списком растений.
       </p>
@@ -129,6 +138,6 @@ export function NotificationSettings() {
       )}
 
       {message && <p className="success-message">{message}</p>}
-    </section>
+    </Wrapper>
   );
 }

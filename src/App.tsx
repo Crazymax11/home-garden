@@ -4,6 +4,7 @@ import { CalendarPage } from './pages/CalendarPage';
 import { HomePage } from './pages/HomePage';
 import { PlantsPage } from './pages/PlantsPage';
 import { TripPlannerPage } from './pages/TripPlannerPage';
+import { SettingsPage } from './pages/SettingsPage';
 
 export function App() {
   return (
@@ -14,6 +15,7 @@ export function App() {
           <Route path="calendar" element={<CalendarPage />} />
           <Route path="trip" element={<TripPlannerPage />} />
           <Route path="plants" element={<PlantsPage />} />
+          <Route path="settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate replace to="/" />} />
         </Route>
       </Routes>

@@ -48,13 +48,13 @@ export function PlantCard({
 
   return (
     <section className="card plant-card">
-      <header className="section-header">
+      <header className="section-header plant-card-header">
         <div>
           <h2>{plant.name}</h2>
           <p className="muted">{plant.place}</p>
         </div>
-        <button className="secondary" type="button" onClick={onClose}>
-          Закрыть
+        <button aria-label="Закрыть карточку" className="secondary" type="button" onClick={onClose}>
+          ← Назад
         </button>
       </header>
 
