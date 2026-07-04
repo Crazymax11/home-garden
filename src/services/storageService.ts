@@ -8,7 +8,8 @@ import type {
   TripPlanItem,
   WateringEvent
 } from '../types/watering';
-import { makeId, nowIso } from './dateService';
+import { makeId, nowIso, todayIso } from './dateService';
+import { resolveFrequencyForDate } from './wateringEstimateService';
 
 export async function listPlants(): Promise<Plant[]> {
   const plants = await db.plants.toArray();
@@ -24,12 +25,21 @@ export async function getPlant(id: string): Promise<Plant | undefined> {
 export async function savePlant(input: PlantInput, existingId?: string): Promise<Plant> {
   const now = nowIso();
   const existing = existingId ? await db.plants.get(existingId) : undefined;
+  const activeFrequency = resolveFrequencyForDate(
+    input.summerWateringFrequencyDays,
+    input.winterWateringFrequencyDays,
+    todayIso()
+  );
   const plant: Plant = {
     id: existing?.id ?? makeId('plant'),
     name: input.name.trim(),
     place: input.place.trim(),
-    wateringFrequencyDays: input.wateringFrequencyDays,
+    wateringFrequencyDays: activeFrequency,
+    summerWateringFrequencyDays: input.summerWateringFrequencyDays,
+    winterWateringFrequencyDays: input.winterWateringFrequencyDays,
     wateringVolume: input.wateringVolume.trim(),
+    careConditions: input.careConditions,
+    photoDataUrl: existing?.photoDataUrl,
     startDate: input.startDate,
     catalogFlowerId: input.catalogFlowerId,
     isArchived: existing?.isArchived ?? false,
@@ -41,12 +51,54 @@ export async function savePlant(input: PlantInput, existingId?: string): Promise
   return plant;
 }
 
+export async function updatePlantWateringFrequencies(
+  plantId: string,
+  summerWateringFrequencyDays: number,
+  winterWateringFrequencyDays: number
+): Promise<Plant | undefined> {
+  const plant = await db.plants.get(plantId);
+  if (!plant) {
+    return undefined;
+  }
+
+  const updated: Plant = {
+    ...plant,
+    summerWateringFrequencyDays,
+    winterWateringFrequencyDays,
+    wateringFrequencyDays: resolveFrequencyForDate(
+      summerWateringFrequencyDays,
+      winterWateringFrequencyDays,
+      todayIso()
+    ),
+    updatedAt: nowIso()
+  };
+
+  await db.plants.put(updated);
+  return updated;
+}
+
 export async function archivePlant(id: string): Promise<void> {
   const plant = await db.plants.get(id);
   if (!plant) {
     return;
   }
   await db.plants.put({ ...plant, isArchived: true, updatedAt: nowIso() });
+}
+
+export async function updatePlantPhoto(plantId: string, photoDataUrl?: string): Promise<Plant | undefined> {
+  const plant = await db.plants.get(plantId);
+  if (!plant) {
+    return undefined;
+  }
+
+  const updated: Plant = {
+    ...plant,
+    photoDataUrl,
+    updatedAt: nowIso()
+  };
+
+  await db.plants.put(updated);
+  return updated;
 }
 
 export async function listWateringEvents(): Promise<WateringEvent[]> {
@@ -74,10 +126,12 @@ export async function upsertWateringEvent(event: WateringEvent): Promise<Waterin
 
 export async function markWatered(
   plantId: string,
-  scheduledDate: string
+  scheduledDate: string,
+  options?: { trayEmptied?: boolean }
 ): Promise<WateringEvent> {
   const now = nowIso();
   const existing = await getWateringEventByPlantDate(plantId, scheduledDate);
+  const trayEmptied = options?.trayEmptied ?? false;
   const event: WateringEvent = {
     id: existing?.id ?? makeId('watering'),
     plantId,
@@ -85,7 +139,8 @@ export async function markWatered(
     status: 'completed',
     completedAt: now,
     source: existing?.source ?? 'generated',
-    note: existing?.note,
+    note: trayEmptied ? 'Поддон слит / сухой' : existing?.note,
+    trayEmptied,
     createdAt: existing?.createdAt ?? now,
     updatedAt: now
   };

@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import type { Plant, ScheduleChangeInput } from '../types/watering';
 import { todayIso } from '../services/dateService';
+import { WATERING_VOLUME_OPTIONS } from '../services/plantCareLabels';
+import { getVolumeShortHint } from '../services/wateringVolumeHelp';
+import { FieldLabelWithVolumeHelp } from './WateringVolumeHelp';
 
 interface ScheduleEditFormProps {
   plant: Plant;
@@ -63,11 +66,18 @@ export function ScheduleEditForm({ plant, onSave }: ScheduleEditFormProps) {
         />
       </label>
       <label className="field">
-        <span>Объем полива</span>
-        <input
+        <FieldLabelWithVolumeHelp label="Объём полива" volume={wateringVolume} />
+        <select
           value={wateringVolume}
           onChange={(event) => setWateringVolume(event.target.value)}
-        />
+        >
+          {WATERING_VOLUME_OPTIONS.map((volume) => (
+            <option key={volume} value={volume}>
+              {volume}
+            </option>
+          ))}
+        </select>
+        <p className="volume-short-hint">{getVolumeShortHint(wateringVolume)}</p>
       </label>
       {message && <p className="muted">{message}</p>}
       <button type="submit">Применить к будущим датам</button>

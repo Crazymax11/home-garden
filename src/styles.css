@@ -164,6 +164,128 @@ a {
   font-weight: 700;
 }
 
+.field-label-row {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.inline-volume {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.volume-help {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  position: relative;
+}
+
+.help-trigger {
+  align-items: center;
+  background: var(--accent);
+  border-radius: 999px;
+  color: var(--primary);
+  display: inline-flex;
+  font-size: 0.75rem;
+  font-weight: 800;
+  height: 1.35rem;
+  justify-content: center;
+  line-height: 1;
+  min-width: 1.35rem;
+  padding: 0;
+}
+
+.help-trigger:hover {
+  background: #dcefd3;
+}
+
+.help-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  width: min(22rem, calc(100vw - 2rem));
+  z-index: 20;
+}
+
+.help-panel h4 {
+  font-size: 0.95rem;
+  margin: 0 0 0.35rem;
+}
+
+.help-panel-selected p {
+  margin: 0.25rem 0 0;
+}
+
+.help-panel-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.help-panel-footnote {
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.help-panel-close {
+  justify-self: start;
+  padding: 0.5rem 0.85rem;
+}
+
+.volume-short-hint {
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0.15rem 0 0;
+}
+
+.watering-checklist {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.check-row {
+  align-items: flex-start;
+  background: #f4f8f0;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  gap: 0.65rem;
+  padding: 0.7rem 0.75rem;
+}
+
+.check-row:has(input:checked) {
+  background: var(--accent);
+  border-color: #b9ddb0;
+}
+
+.check-row input {
+  accent-color: var(--primary);
+  height: 1.1rem;
+  margin-top: 0.1rem;
+  width: 1.1rem;
+}
+
+.check-row span {
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 .field input,
 .field select,
 .field textarea {
@@ -362,6 +484,175 @@ a {
   background: #fffaf0;
 }
 
+.status.skipped {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.postpone-options {
+  border-top: 1px solid var(--border);
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+}
+
+.postpone-options p {
+  margin: 0 0 0.5rem;
+}
+
+.care-fieldset {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  margin: 0;
+  padding: 0.85rem;
+}
+
+.care-fieldset legend {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0 0.35rem;
+}
+
+.estimate-preview {
+  background: #fbfcf8;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 0.85rem;
+}
+
+.estimate-preview h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.plant-card {
+  display: grid;
+  gap: 1rem;
+}
+
+.plant-card-summary p {
+  margin: 0.25rem 0;
+}
+
+.plant-photo {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.plant-photo-frame {
+  aspect-ratio: 4 / 3;
+  background: #f4f8f0;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.plant-photo-frame img,
+.plant-photo-frame .plant-image-fallback {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.plant-photo-placeholder,
+.plant-image-fallback {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  font-size: 3rem;
+  font-weight: 800;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
+
+.list-item-thumb.plant-image-fallback {
+  background: #f4f8f0;
+  border: 1px solid var(--border);
+  font-size: 1.25rem;
+  height: 3.5rem;
+  width: 3.5rem;
+}
+
+.plant-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.plant-photo-caption {
+  margin: 0;
+}
+
+.plant-problems h3 {
+  margin: 0 0 0.35rem;
+}
+
+.symptom-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.symptom-chip {
+  background: #fbfcf8;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+}
+
+.symptom-chip.selected {
+  background: var(--accent);
+  border-color: #b9ddb0;
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.problem-panel {
+  background: #fbfcf8;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  padding: 0.85rem;
+}
+
+.problem-panel h4 {
+  margin: 0;
+}
+
+.problem-cause {
+  margin: 0;
+}
+
+.problem-actions-list,
+.problem-tips ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.list-item-thumb {
+  border-radius: 0.75rem;
+  flex-shrink: 0;
+  height: 3.5rem;
+  object-fit: cover;
+  width: 3.5rem;
+}
+
+.notification-settings {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.notification-toggle {
+  margin: 0;
+}
+
 @media (max-width: 780px) {
   .app-header {
     align-items: stretch;
@@ -371,7 +662,7 @@ a {
   .nav {
     border-radius: 1rem;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .nav a {

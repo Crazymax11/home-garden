@@ -36,6 +36,10 @@ export function PlantHistory({ plant, history }: PlantHistoryProps) {
                   <p className="muted">
                     {event.place} - {event.wateringVolume}
                   </p>
+                  {event.note && <p className="muted">{event.note}</p>}
+                  {event.trayEmptied && !event.note && (
+                    <p className="muted">Поддон слит / сухой</p>
+                  )}
                   {event.completedAt && (
                     <p className="muted">
                       Полито: {new Date(event.completedAt).toLocaleString()}

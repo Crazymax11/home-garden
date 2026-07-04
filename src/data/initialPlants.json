@@ -3,208 +3,364 @@
     "id": "seed-zamiokulkas-kabinet",
     "name": "Замиокулькас",
     "place": "кабинет",
-    "wateringFrequencyDays": 20,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "zamiokulkas"
+    "catalogFlowerId": "zamiokulkas",
+    "careConditions": {
+      "lightLevel": "medium",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "tray_standing"
+    }
   },
   {
     "id": "seed-aglaonema-kabinet",
     "name": "Аглаонема",
     "place": "кабинет",
-    "wateringFrequencyDays": 10,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "aglaonema"
+    "catalogFlowerId": "aglaonema",
+    "careConditions": {
+      "lightLevel": "medium",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "tray_standing"
+    }
   },
   {
     "id": "seed-epipremnum-kabinet-1",
     "name": "Эпипремнум №1",
     "place": "кабинет",
-    "wateringFrequencyDays": 9,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "epipremnum"
+    "catalogFlowerId": "epipremnum",
+    "careConditions": {
+      "lightLevel": "medium",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "tray_standing"
+    }
   },
   {
     "id": "seed-epipremnum-kabinet-2",
     "name": "Эпипремнум №2",
     "place": "кабинет",
-    "wateringFrequencyDays": 9,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "epipremnum"
+    "catalogFlowerId": "epipremnum",
+    "careConditions": {
+      "lightLevel": "medium",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "tray_standing"
+    }
   },
   {
     "id": "seed-hedera-kabinet",
     "name": "Хедера",
     "place": "кабинет",
-    "wateringFrequencyDays": 7,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "hedera"
+    "catalogFlowerId": "hedera",
+    "careConditions": {
+      "lightLevel": "medium",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "tray_standing"
+    }
   },
   {
     "id": "seed-calathea-sanderiana-kabinet-window",
     "name": "Калатея сандериана",
     "place": "кабинет, на окне",
-    "wateringFrequencyDays": 6,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "calathea-sanderiana"
+    "catalogFlowerId": "calathea-sanderiana",
+    "careConditions": {
+      "lightLevel": "bright",
+      "potSize": "small",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "good"
+    }
   },
   {
     "id": "seed-dracaena-marginata-detskaya",
     "name": "Драцена маргината",
     "place": "детская",
-    "wateringFrequencyDays": 10,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "dracaena-marginata"
+    "catalogFlowerId": "dracaena-marginata",
+    "careConditions": {
+      "lightLevel": "medium",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "good"
+    }
   },
   {
     "id": "seed-diffenbachia-zal-window-1",
     "name": "Диффенбахия №1",
     "place": "зал, на подоконнике",
-    "wateringFrequencyDays": 9,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "diffenbachia"
+    "catalogFlowerId": "diffenbachia",
+    "careConditions": {
+      "lightLevel": "bright",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "tray_standing"
+    }
   },
   {
     "id": "seed-diffenbachia-zal-window-2",
     "name": "Диффенбахия №2",
     "place": "зал, на подоконнике",
-    "wateringFrequencyDays": 9,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "diffenbachia"
+    "catalogFlowerId": "diffenbachia",
+    "careConditions": {
+      "lightLevel": "bright",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "tray_standing"
+    }
   },
   {
     "id": "seed-schefflera-zal-window-1",
     "name": "Шеффлера №1",
     "place": "зал, на подоконнике",
-    "wateringFrequencyDays": 8,
-    "wateringVolume": "умеренно-обильный",
-    "catalogFlowerId": "schefflera"
+    "catalogFlowerId": "schefflera",
+    "careConditions": {
+      "lightLevel": "bright",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "tray_standing"
+    }
   },
   {
     "id": "seed-schefflera-zal-window-2",
     "name": "Шеффлера №2",
     "place": "зал, на подоконнике",
-    "wateringFrequencyDays": 8,
-    "wateringVolume": "умеренно-обильный",
-    "catalogFlowerId": "schefflera"
+    "catalogFlowerId": "schefflera",
+    "careConditions": {
+      "lightLevel": "bright",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "tray_standing"
+    }
   },
   {
     "id": "seed-philodendron-zal-window-1",
     "name": "Филодендрон №1",
     "place": "зал, на подоконнике",
-    "wateringFrequencyDays": 9,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "philodendron"
+    "catalogFlowerId": "philodendron",
+    "careConditions": {
+      "lightLevel": "bright",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "tray_standing"
+    }
   },
   {
     "id": "seed-philodendron-zal-window-2",
     "name": "Филодендрон №2",
     "place": "зал, на подоконнике",
-    "wateringFrequencyDays": 9,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "philodendron"
+    "catalogFlowerId": "philodendron",
+    "careConditions": {
+      "lightLevel": "bright",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "tray_standing"
+    }
   },
   {
     "id": "seed-kalanchoe-zal-window",
     "name": "Каланхоэ",
     "place": "зал, на подоконнике",
-    "wateringFrequencyDays": 10,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "kalanchoe"
+    "catalogFlowerId": "kalanchoe",
+    "careConditions": {
+      "lightLevel": "bright",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "tray_standing"
+    }
   },
   {
     "id": "seed-yucca-enkel-zal-near-window",
     "name": "Юкка Энкель",
     "place": "зал, рядом с окном",
-    "wateringFrequencyDays": 14,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "yucca-enkel"
+    "catalogFlowerId": "yucca-enkel",
+    "careConditions": {
+      "lightLevel": "medium",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "good"
+    }
   },
   {
     "id": "seed-schefflera-large-zal-near-window",
     "name": "Шеффлера большая",
     "place": "зал, рядом с окном",
-    "wateringFrequencyDays": 9,
-    "wateringVolume": "обильный",
-    "catalogFlowerId": "schefflera-large"
+    "catalogFlowerId": "schefflera-large",
+    "careConditions": {
+      "lightLevel": "medium",
+      "potSize": "xlarge",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "tray_standing"
+    }
   },
   {
     "id": "seed-fatsia-japonica-zal",
     "name": "Фатсия японская",
     "place": "зал",
-    "wateringFrequencyDays": 7,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "fatsia-japonica"
+    "catalogFlowerId": "fatsia-japonica",
+    "careConditions": {
+      "lightLevel": "bright",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "good"
+    }
   },
   {
     "id": "seed-spathiphyllum-zal-window",
     "name": "Спатифиллум",
     "place": "зал, у окна",
-    "wateringFrequencyDays": 6,
-    "wateringVolume": "обильный",
-    "catalogFlowerId": "spathiphyllum"
+    "catalogFlowerId": "spathiphyllum",
+    "careConditions": {
+      "lightLevel": "medium",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "tray_standing"
+    }
   },
   {
     "id": "seed-howea-hallway",
     "name": "Ховея",
     "place": "прихожая",
-    "wateringFrequencyDays": 9,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "howea"
+    "catalogFlowerId": "howea",
+    "careConditions": {
+      "lightLevel": "medium",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "good"
+    }
   },
   {
     "id": "seed-ficus-benjamina-bedroom-1",
     "name": "Фикус Бенджамина №1",
     "place": "спальня",
-    "wateringFrequencyDays": 10,
-    "wateringVolume": "обильный",
-    "catalogFlowerId": "ficus-benjamina"
+    "catalogFlowerId": "ficus-benjamina",
+    "careConditions": {
+      "lightLevel": "medium",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "good"
+    }
   },
   {
     "id": "seed-ficus-benjamina-bedroom-2",
     "name": "Фикус Бенджамина №2",
     "place": "спальня",
-    "wateringFrequencyDays": 10,
-    "wateringVolume": "обильный",
-    "catalogFlowerId": "ficus-benjamina"
+    "catalogFlowerId": "ficus-benjamina",
+    "careConditions": {
+      "lightLevel": "medium",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "good"
+    }
   },
   {
     "id": "seed-anthurium-bedroom-window",
     "name": "Антуриум",
     "place": "спальня, около окна",
-    "wateringFrequencyDays": 7,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "anthurium"
+    "catalogFlowerId": "anthurium",
+    "careConditions": {
+      "lightLevel": "medium",
+      "potSize": "small",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "tray_standing"
+    }
   },
   {
     "id": "seed-yucca-bedroom-window",
     "name": "Юкка",
     "place": "спальня, на окне",
-    "wateringFrequencyDays": 14,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "yucca"
+    "catalogFlowerId": "yucca",
+    "careConditions": {
+      "lightLevel": "bright",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "good"
+    }
   },
   {
     "id": "seed-epipremnum-bedroom-wardrobe",
     "name": "Эпипремнум",
     "place": "спальня, на шкафу",
-    "wateringFrequencyDays": 9,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "epipremnum"
+    "catalogFlowerId": "epipremnum",
+    "careConditions": {
+      "lightLevel": "dim",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "good"
+    }
   },
   {
     "id": "seed-yucca-kitchen-window-1",
     "name": "Юкка на кухне №1",
     "place": "кухня, на окне",
-    "wateringFrequencyDays": 14,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "yucca"
+    "catalogFlowerId": "yucca",
+    "careConditions": {
+      "lightLevel": "bright",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "good"
+    }
   },
   {
     "id": "seed-yucca-kitchen-window-2",
     "name": "Юкка на кухне №2",
     "place": "кухня, на окне",
-    "wateringFrequencyDays": 14,
-    "wateringVolume": "умеренный",
-    "catalogFlowerId": "yucca"
+    "catalogFlowerId": "yucca",
+    "careConditions": {
+      "lightLevel": "bright",
+      "potSize": "medium",
+      "potMaterial": "plastic",
+      "soilType": "universal",
+      "potFit": "fits",
+      "drainage": "good"
+    }
   }
 ]

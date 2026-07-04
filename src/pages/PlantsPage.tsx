@@ -1,21 +1,14 @@
 import { useEffect, useState } from 'react';
-import { MonthlyWateringOverview } from '../components/MonthlyWateringOverview';
 import { PlantForm } from '../components/PlantForm';
-import { PlantHistory } from '../components/PlantHistory';
+import { PlantCard } from '../components/PlantCard';
 import { PlantList } from '../components/PlantList';
-import { ScheduleEditForm } from '../components/ScheduleEditForm';
 import {
   archivePlant,
   listPlants,
   savePlant
 } from '../services/storageService';
-import {
-  applyScheduleChange,
-  getPlantHistory,
-  getUpcomingWaterings
-} from '../services/scheduleService';
+import { getPlantHistory } from '../services/scheduleService';
 import { resetToDefaultData } from '../services/seedService';
-import { endOfMonthIso, startOfMonthIso, todayIso } from '../services/dateService';
 import type { Plant, PlantInput, WateringOccurrence } from '../types/watering';
 
 export function PlantsPage() {
@@ -23,15 +16,9 @@ export function PlantsPage() {
   const [editingPlant, setEditingPlant] = useState<Plant | undefined>();
   const [selectedPlant, setSelectedPlant] = useState<Plant | undefined>();
   const [history, setHistory] = useState<WateringOccurrence[]>([]);
-  const [monthStart, setMonthStart] = useState(startOfMonthIso(todayIso()));
-  const [monthEvents, setMonthEvents] = useState<WateringOccurrence[]>([]);
 
   async function refreshPlants() {
     setPlants(await listPlants());
-  }
-
-  async function refreshMonthEvents(month = monthStart) {
-    setMonthEvents(await getUpcomingWaterings(month, endOfMonthIso(month)));
   }
 
   async function refreshHistory(plant = selectedPlant) {
@@ -46,16 +33,11 @@ export function PlantsPage() {
     void refreshPlants();
   }, []);
 
-  useEffect(() => {
-    void refreshMonthEvents(monthStart);
-  }, [monthStart]);
-
   async function handleSave(input: PlantInput, existingId?: string) {
     const plant = await savePlant(input, existingId);
     setEditingPlant(undefined);
     setSelectedPlant(plant);
     await refreshPlants();
-    await refreshMonthEvents();
     await refreshHistory(plant);
   }
 
@@ -66,12 +48,18 @@ export function PlantsPage() {
       setHistory([]);
     }
     await refreshPlants();
-    await refreshMonthEvents();
   }
 
-  async function handleShowHistory(plant: Plant) {
+  async function handleOpenCard(plant: Plant) {
     setSelectedPlant(plant);
+    setEditingPlant(undefined);
     setHistory(await getPlantHistory(plant.id));
+  }
+
+  async function handlePlantUpdated(plant: Plant) {
+    setSelectedPlant(plant);
+    await refreshPlants();
+    await refreshHistory(plant);
   }
 
   async function handleResetToDefault() {
@@ -88,22 +76,11 @@ export function PlantsPage() {
     setSelectedPlant(undefined);
     setHistory([]);
     await refreshPlants();
-    await refreshMonthEvents();
   }
 
   return (
     <main className="grid two-column">
       <div className="grid">
-        <MonthlyWateringOverview
-          events={monthEvents}
-          monthStart={monthStart}
-          onMonthChange={setMonthStart}
-        />
-        <PlantForm
-          editingPlant={editingPlant}
-          onCancelEdit={() => setEditingPlant(undefined)}
-          onSave={handleSave}
-        />
         <section className="card">
           <header className="section-header">
             <h2>Мои растения</h2>
@@ -115,22 +92,32 @@ export function PlantsPage() {
             plants={plants}
             onArchive={handleArchive}
             onEdit={setEditingPlant}
-            onShowHistory={handleShowHistory}
+            onOpenCard={handleOpenCard}
           />
         </section>
+        <PlantForm
+          editingPlant={editingPlant}
+          onCancelEdit={() => setEditingPlant(undefined)}
+          onSave={handleSave}
+        />
       </div>
       <div className="grid">
-        {selectedPlant && (
-          <ScheduleEditForm
+        {selectedPlant ? (
+          <PlantCard
+            history={history}
             plant={selectedPlant}
-            onSave={async (input) => {
-              await applyScheduleChange(input);
-              await refreshMonthEvents();
-              await refreshHistory(selectedPlant);
+            onClose={() => {
+              setSelectedPlant(undefined);
+              setHistory([]);
             }}
+            onEdit={setEditingPlant}
+            onPlantUpdated={handlePlantUpdated}
           />
+        ) : (
+          <section className="card empty">
+            Выберите растение и откройте карточку — там фото, симптомы и история поливов.
+          </section>
         )}
-        <PlantHistory plant={selectedPlant} history={history} />
       </div>
     </main>
   );

@@ -10,10 +10,11 @@ export function AppLayout() {
         </div>
         <nav className="nav" aria-label="Основная навигация">
           <NavLink to="/" end>
-            Растения
+            Сегодня
           </NavLink>
           <NavLink to="/calendar">Календарь</NavLink>
           <NavLink to="/trip">Отъезд</NavLink>
+          <NavLink to="/plants">Растения</NavLink>
         </nav>
       </header>
       <Outlet />

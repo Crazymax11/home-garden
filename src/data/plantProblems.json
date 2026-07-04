@@ -1,0 +1,341 @@
+[
+  {
+    "id": "black-leaves-overwater",
+    "symptomRu": "Чернеют листья",
+    "likelyCauseRu": "Чаще всего перелив или вода долго стоит в поддоне",
+    "catalogFlowerIds": [
+      "schefflera",
+      "schefflera-large",
+      "ficus-benjamina",
+      "diffenbachia",
+      "aglaonema",
+      "anthurium",
+      "dracaena-marginata"
+    ],
+    "actions": [
+      {
+        "type": "increase_watering_interval",
+        "daysDelta": 3,
+        "label": "Поливать реже",
+        "description": "Увеличить интервал между поливами на 3 дня"
+      },
+      {
+        "type": "reduce_watering_volume",
+        "label": "Меньше воды за раз",
+        "description": "Снизить объём полива на один уровень"
+      },
+      {
+        "type": "set_drainage_good",
+        "label": "Сливать поддон",
+        "description": "Отметить, что поддон сливается после каждого полива"
+      }
+    ],
+    "tipsRu": [
+      "Не поливайте, пока верхние 3–5 см почвы не просохнут.",
+      "Проверьте корни: при чёрных мягких корнях нужна пересадка и удаление гнили."
+    ]
+  },
+  {
+    "id": "black-leaves-underwater",
+    "symptomRu": "Чернеют и сохнут кончики",
+    "likelyCauseRu": "Сильная пересушка или сухой воздух",
+    "catalogFlowerIds": ["howea", "calathea-sanderiana", "hedera", "fatsia-japonica"],
+    "actions": [
+      {
+        "type": "decrease_watering_interval",
+        "daysDelta": 2,
+        "label": "Поливать чаще",
+        "description": "Сократить интервал между поливами на 2 дня"
+      },
+      {
+        "type": "info_only",
+        "label": "Увлажнить воздух",
+        "description": "Опрыскивание или увлажнитель — особенно зимой при батареях"
+      }
+    ],
+    "tipsRu": [
+      "Пересушка часто сочетается с сухим воздухом от отопления.",
+      "Полив делайте равномерно, не заливайте резко после долгой засухи."
+    ]
+  },
+  {
+    "id": "yellow-leaves-overwater",
+    "symptomRu": "Желтеют листья",
+    "likelyCauseRu": "Перелив или плохой дренаж",
+    "catalogFlowerIds": [
+      "schefflera",
+      "schefflera-large",
+      "ficus-benjamina",
+      "spathiphyllum",
+      "aglaonema",
+      "philodendron",
+      "epipremnum"
+    ],
+    "actions": [
+      {
+        "type": "increase_watering_interval",
+        "daysDelta": 2,
+        "label": "Поливать реже",
+        "description": "Увеличить интервал на 2 дня"
+      },
+      {
+        "type": "reduce_watering_volume",
+        "label": "Меньше воды",
+        "description": "Снизить объём полива"
+      },
+      {
+        "type": "set_drainage_good",
+        "label": "Контроль поддона",
+        "description": "Всегда сливать лишнюю воду"
+      }
+    ],
+    "tipsRu": [
+      "Нижние жёлтые листья иногда — нормальное старение, если растение растёт.",
+      "Массовое пожелтение при влажной земле — сигнал перелива."
+    ]
+  },
+  {
+    "id": "yellow-leaves-underwater",
+    "symptomRu": "Желтеют и вянут листья",
+    "likelyCauseRu": "Нехватка воды",
+    "catalogFlowerIds": [
+      "spathiphyllum",
+      "calathea-sanderiana",
+      "howea",
+      "hedera",
+      "fatsia-japonica",
+      "anthurium"
+    ],
+    "actions": [
+      {
+        "type": "decrease_watering_interval",
+        "daysDelta": 2,
+        "label": "Поливать чаще",
+        "description": "Сократить интервал на 2 дня"
+      },
+      {
+        "type": "increase_watering_volume",
+        "label": "Чуть больше воды",
+        "description": "Увеличить объём полива на один уровень"
+      }
+    ],
+    "tipsRu": [
+      "Спатифиллум и калатея быстро показывают жажду поникшими листьями.",
+      "После полива растение должно оживать в течение нескольких часов."
+    ]
+  },
+  {
+    "id": "wilting-wet-soil",
+    "symptomRu": "Вянет при влажной земле",
+    "likelyCauseRu": "Перелив и повреждение корней",
+    "catalogFlowerIds": [
+      "schefflera",
+      "schefflera-large",
+      "ficus-benjamina",
+      "anthurium",
+      "aglaonema",
+      "diffenbachia"
+    ],
+    "actions": [
+      {
+        "type": "increase_watering_interval",
+        "daysDelta": 4,
+        "label": "Пауза в поливе",
+        "description": "Увеличить интервал на 4 дня — дать корням просохнуть"
+      },
+      {
+        "type": "set_drainage_good",
+        "label": "Сливать поддон",
+        "description": "Не оставлять воду в поддоне"
+      }
+    ],
+    "tipsRu": [
+      "При влажной земле и вянущих листьях полив только ухудшит ситуацию.",
+      "Проветрите, пересадите при запахе гнили из горшка."
+    ]
+  },
+  {
+    "id": "wilting-dry-soil",
+    "symptomRu": "Вянет, земля сухая",
+    "likelyCauseRu": "Нужен полив",
+    "catalogFlowerIds": [
+      "spathiphyllum",
+      "calathea-sanderiana",
+      "howea",
+      "hedera",
+      "fatsia-japonica",
+      "epipremnum",
+      "philodendron"
+    ],
+    "actions": [
+      {
+        "type": "decrease_watering_interval",
+        "daysDelta": 1,
+        "label": "Поливать чаще",
+        "description": "Сократить интервал на 1 день"
+      }
+    ],
+    "tipsRu": [
+      "Полейте сейчас, но не заливайте лужей — лучше два умеренных полива с интервалом.",
+      "Проверьте, не слишком ли маленький горшок."
+    ]
+  },
+  {
+    "id": "brown-tips-humidity",
+    "symptomRu": "Сохнут кончики листьев",
+    "likelyCauseRu": "Сухой воздух или нестабильный полив",
+    "catalogFlowerIds": [
+      "calathea-sanderiana",
+      "howea",
+      "hedera",
+      "fatsia-japonica",
+      "dracaena-marginata",
+      "anthurium"
+    ],
+    "actions": [
+      {
+        "type": "info_only",
+        "label": "Увлажнить воздух",
+        "description": "Опрыскивание, поддон с керамзитом или увлажнитель"
+      },
+      {
+        "type": "decrease_watering_interval",
+        "daysDelta": 1,
+        "label": "Ровнее полив",
+        "description": "Немного чаще, но без переливов"
+      }
+    ],
+    "tipsRu": [
+      "Сухой воздух от батарей часто даёт коричневые кончики при правильном поливе.",
+      "Не опрыскивайте растения с опушёнными листьями на солнце — возможны ожоги."
+    ]
+  },
+  {
+    "id": "dropping-leaves-stress",
+    "symptomRu": "Осыпаются листья",
+    "likelyCauseRu": "Стресс: перелив, пересадка, сквозняк или смена места",
+    "catalogFlowerIds": ["ficus-benjamina", "howea", "schefflera", "schefflera-large"],
+    "actions": [
+      {
+        "type": "increase_watering_interval",
+        "daysDelta": 2,
+        "label": "Не переливать",
+        "description": "Если земля часто мокрая — поливать реже"
+      },
+      {
+        "type": "info_only",
+        "label": "Стабильное место",
+        "description": "Уберите от сквозняков и не переставляйте часто"
+      }
+    ],
+    "tipsRu": [
+      "Фикус особенно остро реагирует на переезд и сквозняк.",
+      "Дайте 2–3 недели на адаптацию без лишних эксперimentов."
+    ]
+  },
+  {
+    "id": "mushy-stem",
+    "symptomRu": "Мягкий стебель у основания",
+    "likelyCauseRu": "Гниль от сильного перелива",
+    "catalogFlowerIds": [
+      "schefflera",
+      "schefflera-large",
+      "ficus-benjamina",
+      "diffenbachia",
+      "anthurium",
+      "aglaonema"
+    ],
+    "actions": [
+      {
+        "type": "increase_watering_interval",
+        "daysDelta": 5,
+        "label": "Остановить полив",
+        "description": "Увеличить интервал на 5 дней минимум"
+      },
+      {
+        "type": "set_drainage_good",
+        "label": "Сливать поддон",
+        "description": "Исключить застой воды"
+      }
+    ],
+    "tipsRu": [
+      "Срочно проверьте корни и удалите гнилые части.",
+      "Пересадите в свежий дренажный грунт, не поливайте 5–7 дней."
+    ]
+  },
+  {
+    "id": "succulent-overwater",
+    "symptomRu": "Желтеют / чернеют листья",
+    "likelyCauseRu": "Перелив — суккулентам нужна сухая почва",
+    "catalogFlowerIds": ["zamiokulkas", "yucca", "yucca-enkel", "kalanchoe"],
+    "actions": [
+      {
+        "type": "increase_watering_interval",
+        "daysDelta": 5,
+        "label": "Поливать реже",
+        "description": "Увеличить интервал на 5 дней"
+      },
+      {
+        "type": "reduce_watering_volume",
+        "label": "Минимум воды",
+        "description": "Перейти на скудный или умеренный полив"
+      },
+      {
+        "type": "set_drainage_good",
+        "label": "Сухой поддон",
+        "description": "Вода не должна задерживаться"
+      }
+    ],
+    "tipsRu": [
+      "Замиокулькас и юкка переносят засуху лучше, чем постоянную влажность.",
+      "Полив только когда почва высохла на 5–7 см."
+    ]
+  },
+  {
+    "id": "succulent-underwater",
+    "symptomRu": "Сморщенные / мягкие листья",
+    "likelyCauseRu": "Редкий полив при активном росте",
+    "catalogFlowerIds": ["zamiokulkas", "yucca", "yucca-enkel", "kalanchoe"],
+    "actions": [
+      {
+        "type": "decrease_watering_interval",
+        "daysDelta": 3,
+        "label": "Немного чаще",
+        "description": "Сократить интервал на 3 дня (в пределах нормы для вида)"
+      }
+    ],
+    "tipsRu": [
+      "Лёгкая сморщенность листьев у юкки летом — сигнал жажды.",
+      "Не заливайте «за компанию» с тропиками."
+    ]
+  },
+  {
+    "id": "pale-leaves-light",
+    "symptomRu": "Бледные листья",
+    "likelyCauseRu": "Мало света или избыток полива",
+    "catalogFlowerIds": [
+      "aglaonema",
+      "epipremnum",
+      "philodendron",
+      "calathea-sanderiana",
+      "fatsia-japonica"
+    ],
+    "actions": [
+      {
+        "type": "info_only",
+        "label": "Больше света",
+        "description": "Пододвиньте ближе к окну (без прямого полуденного солнца)"
+      },
+      {
+        "type": "increase_watering_interval",
+        "daysDelta": 1,
+        "label": "Проверить перелив",
+        "description": "При бледности + влажной земле — поливать реже"
+      }
+    ],
+    "tipsRu": [
+      "Бледность и вытягивание побегов — классический признак нехватки света.",
+      "Обновите условия освещения в карточке растения."
+    ]
+  }
+]

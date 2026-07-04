@@ -16,8 +16,17 @@ import {
   nowIso,
   todayIso
 } from './dateService';
+import { resolvePlantFrequencyOnDate } from './plantWateringUtils';
+import { resolveFrequencyForDate } from './wateringEstimateService';
+import {
+  calculateWetSoilFrequencyAdjustment,
+  countRecentWetSoilPostpones,
+  WET_SOIL_POSTPONE_NOTE,
+  type FrequencyAdjustment
+} from './wateringAdaptationService';
 import {
   getWateringEventByPlantDate,
+  getPlant,
   listPlants,
   listScheduleChanges,
   listScheduleChangesForPlant,
@@ -25,6 +34,7 @@ import {
   listWateringEventsForPlant,
   markWatered as persistWatered,
   saveScheduleChange,
+  updatePlantWateringFrequencies,
   upsertWateringEvent
 } from './storageService';
 
@@ -68,9 +78,82 @@ export async function getDueWaterings(date: string = todayIso()): Promise<Wateri
 
 export async function markWatered(
   plantId: string,
-  scheduledDate: string
+  scheduledDate: string,
+  options?: { trayEmptied?: boolean }
 ): Promise<WateringEvent> {
-  return persistWatered(plantId, scheduledDate);
+  return persistWatered(plantId, scheduledDate, options);
+}
+
+const POSTPONE_NOTE = WET_SOIL_POSTPONE_NOTE;
+
+export interface PostponeWateringResult {
+  nextWateringDate: string;
+  adjustment: FrequencyAdjustment;
+}
+
+export async function postponeWatering(
+  plantId: string,
+  postponeDays: number = 1
+): Promise<PostponeWateringResult> {
+  const today = todayIso();
+  const dueForPlant = (await getDueWaterings(today)).filter(
+    (event) => event.plantId === plantId
+  );
+
+  const now = nowIso();
+  for (const event of dueForPlant) {
+    const existing = await getWateringEventByPlantDate(event.plantId, event.scheduledDate);
+    await upsertWateringEvent({
+      id: existing?.id ?? makeId('watering'),
+      plantId: event.plantId,
+      scheduledDate: event.scheduledDate,
+      status: 'skipped',
+      source: existing?.source ?? 'generated',
+      note: POSTPONE_NOTE,
+      createdAt: existing?.createdAt ?? now,
+      updatedAt: now
+    });
+  }
+
+  const plant = await getPlant(plantId);
+  if (!plant) {
+    throw new Error('Растение не найдено.');
+  }
+
+  const summerDays = plant.summerWateringFrequencyDays ?? plant.wateringFrequencyDays;
+  const winterDays =
+    plant.winterWateringFrequencyDays ?? Math.max(4, Math.round(summerDays * 1.42));
+
+  const plantEvents = await listWateringEventsForPlant(plantId);
+  const recentPostponeCount = countRecentWetSoilPostpones(plantEvents);
+  const adjustment = calculateWetSoilFrequencyAdjustment(
+    summerDays,
+    winterDays,
+    recentPostponeCount
+  );
+
+  if (adjustment.summerDelta > 0) {
+    await updatePlantWateringFrequencies(
+      plantId,
+      adjustment.summerDays,
+      adjustment.winterDays
+    );
+  }
+
+  const nextWateringDate = addDaysIso(today, postponeDays);
+  await saveScheduleChange({
+    plantId,
+    effectiveFromDate: today,
+    nextWateringDate,
+    wateringFrequencyDays: resolveFrequencyForDate(
+      adjustment.summerDays,
+      adjustment.winterDays,
+      today
+    ),
+    reason: 'wet-soil-adjustment'
+  });
+
+  return { nextWateringDate, adjustment };
 }
 
 export async function applyScheduleChange(
@@ -148,7 +231,7 @@ export function generatePlantOccurrences(
 
     let cursor = segment.startDate;
     while (isIsoBefore(cursor, rangeStart)) {
-      cursor = addDaysIso(cursor, segment.frequencyDays);
+      cursor = addDaysIso(cursor, resolveStepFrequency(plant, segment, index, cursor));
     }
 
     while (isIsoSameOrBefore(cursor, effectiveEnd)) {
@@ -162,7 +245,7 @@ export function generatePlantOccurrences(
         status: 'planned',
         source: 'generated'
       });
-      cursor = addDaysIso(cursor, segment.frequencyDays);
+      cursor = addDaysIso(cursor, resolveStepFrequency(plant, segment, index, cursor));
     }
   });
 
@@ -182,6 +265,7 @@ export function generatePlantOccurrences(
         source: event.source,
         completedAt: event.completedAt,
         note: event.note,
+        trayEmptied: event.trayEmptied,
         persistedEventId: event.id
       });
     }
@@ -190,12 +274,25 @@ export function generatePlantOccurrences(
   return Array.from(generated.values());
 }
 
+function resolveStepFrequency(
+  plant: Plant,
+  segment: Segment,
+  segmentIndex: number,
+  cursor: string
+): number {
+  if (segmentIndex === 0 && plant.summerWateringFrequencyDays && plant.winterWateringFrequencyDays) {
+    return resolvePlantFrequencyOnDate(plant, cursor);
+  }
+
+  return segment.frequencyDays;
+}
+
 function buildSegments(plant: Plant, changes: ScheduleChange[]): Segment[] {
   const segments: Segment[] = [
     {
       effectiveFromDate: plant.startDate,
       startDate: plant.startDate,
-      frequencyDays: plant.wateringFrequencyDays,
+      frequencyDays: plant.summerWateringFrequencyDays ?? plant.wateringFrequencyDays,
       wateringVolume: plant.wateringVolume
     }
   ];

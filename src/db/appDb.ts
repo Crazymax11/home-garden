@@ -27,7 +27,7 @@ export class HomeGardenDb extends Dexie {
       tripPlanItems: 'id, tripPlanId, plantId'
     });
 
-    this.version(2).stores({
+    this.version(3).stores({
       plants: 'id, name, place, startDate, isArchived',
       wateringEvents: 'id, plantId, scheduledDate, status, [plantId+scheduledDate]',
       scheduleChanges: 'id, plantId, effectiveFromDate, reason',
