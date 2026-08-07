@@ -36,6 +36,8 @@ android {
         }
         release {
             signingConfig signingConfigs.shared
+            // Personal sideload builds: keep WebView debugging for backup restore via adb.
+            debuggable true
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
