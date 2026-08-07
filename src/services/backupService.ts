@@ -13,6 +13,77 @@ export interface HomeGardenBackup {
   metadata: AppMetadata[];
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function assertPlant(value: unknown, index: number): Plant {
+  if (!isRecord(value)) {
+    throw new Error(`Растение #${index + 1}: неверный формат.`);
+  }
+  if (typeof value.id !== 'string' || !value.id.trim()) {
+    throw new Error(`Растение #${index + 1}: нет id.`);
+  }
+  if (typeof value.name !== 'string' || !value.name.trim()) {
+    throw new Error(`Растение #${index + 1}: нет названия.`);
+  }
+  if (typeof value.place !== 'string') {
+    throw new Error(`Растение «${value.name}»: нет места.`);
+  }
+  if (typeof value.startDate !== 'string' || !value.startDate) {
+    throw new Error(`Растение «${value.name}»: нет даты старта.`);
+  }
+  if (typeof value.wateringFrequencyDays !== 'number' || value.wateringFrequencyDays < 1) {
+    throw new Error(`Растение «${value.name}»: неверная частота полива.`);
+  }
+  return value as unknown as Plant;
+}
+
+function assertWateringEvent(value: unknown, index: number): WateringEvent {
+  if (!isRecord(value)) {
+    throw new Error(`Полив #${index + 1}: неверный формат.`);
+  }
+  if (typeof value.id !== 'string' || !value.id.trim()) {
+    throw new Error(`Полив #${index + 1}: нет id.`);
+  }
+  if (typeof value.plantId !== 'string' || !value.plantId.trim()) {
+    throw new Error(`Полив #${index + 1}: нет plantId.`);
+  }
+  if (typeof value.scheduledDate !== 'string' || !value.scheduledDate) {
+    throw new Error(`Полив #${index + 1}: нет даты.`);
+  }
+  if (typeof value.status !== 'string') {
+    throw new Error(`Полив #${index + 1}: нет статуса.`);
+  }
+  return value as unknown as WateringEvent;
+}
+
+function assertScheduleChange(value: unknown, index: number): ScheduleChange {
+  if (!isRecord(value)) {
+    throw new Error(`Изменение графика #${index + 1}: неверный формат.`);
+  }
+  if (typeof value.id !== 'string' || !value.id.trim()) {
+    throw new Error(`Изменение графика #${index + 1}: нет id.`);
+  }
+  if (typeof value.plantId !== 'string' || !value.plantId.trim()) {
+    throw new Error(`Изменение графика #${index + 1}: нет plantId.`);
+  }
+  if (typeof value.effectiveFromDate !== 'string' || !value.effectiveFromDate) {
+    throw new Error(`Изменение графика #${index + 1}: нет даты.`);
+  }
+  return value as unknown as ScheduleChange;
+}
+
+function assertMetadata(value: unknown, index: number): AppMetadata {
+  if (!isRecord(value)) {
+    throw new Error(`Метаданные #${index + 1}: неверный формат.`);
+  }
+  if (typeof value.key !== 'string' || !value.key.trim()) {
+    throw new Error(`Метаданные #${index + 1}: нет ключа.`);
+  }
+  return value as unknown as AppMetadata;
+}
+
 export async function createBackup(): Promise<HomeGardenBackup> {
   const [plants, wateringEvents, scheduleChanges, metadata] = await Promise.all([
     db.plants.toArray(),
@@ -36,28 +107,58 @@ export function backupToJson(backup: HomeGardenBackup): string {
 }
 
 export function parseBackupJson(raw: string): HomeGardenBackup {
-  const parsed = JSON.parse(raw) as Partial<HomeGardenBackup>;
-  if (!parsed || typeof parsed !== 'object') {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error('Файл бэкапа не является JSON.');
+  }
+
+  if (!isRecord(parsed)) {
     throw new Error('Файл бэкапа повреждён.');
   }
   if (parsed.formatVersion !== BACKUP_FORMAT_VERSION) {
     throw new Error('Неизвестная версия бэкапа.');
   }
-  if (!Array.isArray(parsed.plants) || !Array.isArray(parsed.wateringEvents)) {
-    throw new Error('В бэкапе нет растений или поливов.');
+  if (!Array.isArray(parsed.plants) || parsed.plants.length === 0) {
+    throw new Error('В бэкапе нет растений.');
+  }
+  if (!Array.isArray(parsed.wateringEvents)) {
+    throw new Error('В бэкапе нет списка поливов.');
+  }
+
+  const plants = parsed.plants.map(assertPlant);
+  const wateringEvents = parsed.wateringEvents.map(assertWateringEvent);
+  const scheduleChanges = Array.isArray(parsed.scheduleChanges)
+    ? parsed.scheduleChanges.map(assertScheduleChange)
+    : [];
+  const metadata = Array.isArray(parsed.metadata) ? parsed.metadata.map(assertMetadata) : [];
+
+  const plantIds = new Set(plants.map((plant) => plant.id));
+  for (const event of wateringEvents) {
+    if (!plantIds.has(event.plantId)) {
+      throw new Error(`Полив ссылается на неизвестное растение: ${event.plantId}`);
+    }
+  }
+  for (const change of scheduleChanges) {
+    if (!plantIds.has(change.plantId)) {
+      throw new Error(`Изменение графика ссылается на неизвестное растение: ${change.plantId}`);
+    }
   }
 
   return {
     formatVersion: BACKUP_FORMAT_VERSION,
-    exportedAt: typeof parsed.exportedAt === 'string' ? parsed.exportedAt : new Date().toISOString(),
-    plants: parsed.plants,
-    wateringEvents: parsed.wateringEvents,
-    scheduleChanges: Array.isArray(parsed.scheduleChanges) ? parsed.scheduleChanges : [],
-    metadata: Array.isArray(parsed.metadata) ? parsed.metadata : []
+    exportedAt:
+      typeof parsed.exportedAt === 'string' ? parsed.exportedAt : new Date().toISOString(),
+    plants,
+    wateringEvents,
+    scheduleChanges,
+    metadata
   };
 }
 
 export async function restoreBackup(backup: HomeGardenBackup): Promise<void> {
+  // Валидация уже в parseBackupJson — clear только после успешного разбора.
   await db.transaction(
     'rw',
     [db.plants, db.wateringEvents, db.scheduleChanges, db.metadata],
@@ -67,9 +168,7 @@ export async function restoreBackup(backup: HomeGardenBackup): Promise<void> {
       await db.scheduleChanges.clear();
       await db.metadata.clear();
 
-      if (backup.plants.length > 0) {
-        await db.plants.bulkPut(backup.plants);
-      }
+      await db.plants.bulkPut(backup.plants);
       if (backup.wateringEvents.length > 0) {
         await db.wateringEvents.bulkPut(backup.wateringEvents);
       }

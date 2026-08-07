@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { addDaysIso, todayIso } from './dateService';
-import { getUpcomingWaterings } from './scheduleService';
+import { getDueWaterings, getUpcomingWaterings } from './scheduleService';
 import {
   DEFAULT_NOTIFICATION_HOUR,
   getNotificationSettings,
@@ -76,8 +76,22 @@ export async function syncWateringReminders(
   const hour = hourOverride ?? settings.hour;
   const today = todayIso();
   const endDate = addDaysIso(today, REMINDER_LOOKAHEAD_DAYS);
-  const events = await getUpcomingWaterings(today, endDate);
-  const plannedByDate = groupPlannedByDate(events);
+  const [upcoming, due] = await Promise.all([
+    getUpcomingWaterings(today, endDate),
+    getDueWaterings(today)
+  ]);
+  const plannedByDate = groupPlannedByDate(upcoming);
+
+  // Просроченные тоже попадают в сегодняшнее напоминание.
+  const todayBucket = [...(plannedByDate.get(today) ?? [])];
+  for (const event of due) {
+    if (!todayBucket.some((item) => item.plantId === event.plantId)) {
+      todayBucket.push(event);
+    }
+  }
+  if (todayBucket.length > 0) {
+    plannedByDate.set(today, todayBucket);
+  }
 
   await cancelAllDailyReminders();
 

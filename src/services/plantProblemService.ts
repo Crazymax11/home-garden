@@ -3,7 +3,7 @@ import plantCatalogData from '../data/plantCatalog.json';
 import type { PlantProblem, ProblemAction } from '../types/plantProblems';
 import type { CatalogFlower, Plant, PlantInput } from '../types/watering';
 import { DEFAULT_CARE_CONDITIONS } from '../types/watering';
-import { todayIso } from './dateService';
+import { addDaysIso, todayIso } from './dateService';
 import { WATERING_VOLUME_OPTIONS } from './plantCareLabels';
 import { resolveSoilDrynessTarget } from './soilMoistureService';
 import { getPlant, savePlant, updatePlantPhoto } from './storageService';
@@ -157,7 +157,7 @@ export async function applyProblemStrategy(
     await saveScheduleChange({
       plantId,
       effectiveFromDate: todayIso(),
-      nextWateringDate: todayIso(),
+      nextWateringDate: addDaysIso(todayIso(), input.wateringFrequencyDays),
       wateringFrequencyDays: input.wateringFrequencyDays,
       wateringVolume: input.wateringVolume,
       reason: 'manual-edit'

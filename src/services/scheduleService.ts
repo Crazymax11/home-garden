@@ -160,7 +160,7 @@ export async function postponeWatering(
     recentPostponeCount
   );
 
-  if (adjustment.summerDelta > 0) {
+  if (adjustment.summerDelta > 0 || adjustment.winterDelta > 0) {
     await updatePlantWateringFrequencies(
       plantId,
       adjustment.summerDays,
@@ -277,9 +277,30 @@ export async function applySoilCheck(
   const wateringNote = assessment.wasEarly ? DRY_SOIL_EARLY_NOTE : undefined;
 
   if (dueEvents.length > 0) {
-    // Закрываем все сегодняшние/просроченные поливы этого растения.
-    for (const event of dueEvents) {
-      await persistWatered(plantId, event.scheduledDate, { note: wateringNote });
+    const overdue = dueEvents.filter((event) => event.scheduledDate < today);
+    const dueToday = dueEvents.filter((event) => event.scheduledDate === today);
+
+    // Просроченные слоты закрываем как пропуск — один реальный полив = сегодня.
+    for (const event of overdue) {
+      const existing = await getWateringEventByPlantDate(plantId, event.scheduledDate);
+      await upsertWateringEvent({
+        id: existing?.id ?? makeId('watering'),
+        plantId,
+        scheduledDate: event.scheduledDate,
+        status: 'skipped',
+        source: existing?.source ?? 'generated',
+        note: 'Закрыто при фактическом поливе',
+        createdAt: existing?.createdAt ?? nowIso(),
+        updatedAt: nowIso()
+      });
+    }
+
+    if (dueToday.length > 0) {
+      for (const event of dueToday) {
+        await persistWatered(plantId, event.scheduledDate, { note: wateringNote });
+      }
+    } else {
+      await persistWatered(plantId, today, { note: wateringNote });
     }
   } else {
     await persistWatered(plantId, today, { note: wateringNote });
@@ -447,7 +468,13 @@ function resolveStepFrequency(
   segmentIndex: number,
   cursor: string
 ): number {
-  if (segmentIndex === 0 && plant.summerWateringFrequencyDays && plant.winterWateringFrequencyDays) {
+  // Актуальные летняя/зимняя частоты с карточки всегда имеют приоритет
+  // над «замороженным» значением в schedule change.
+  if (plant.summerWateringFrequencyDays && plant.winterWateringFrequencyDays) {
+    return resolvePlantFrequencyOnDate(plant, cursor);
+  }
+
+  if (segmentIndex === 0) {
     return resolvePlantFrequencyOnDate(plant, cursor);
   }
 

@@ -1,6 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 
+import plantCatalogData from '../data/plantCatalog.json';
 import type {
+  CatalogFlower,
   Plant,
   PlantCareConditions,
   PlantInput,
@@ -19,6 +21,7 @@ import {
   WATERING_VOLUME_OPTIONS
 } from '../services/plantCareLabels';
 import {
+  estimateFromCatalog,
   estimateWateringSchedule,
   formatModifierHint
 } from '../services/wateringEstimateService';
@@ -26,6 +29,8 @@ import { resolveSoilDrynessTarget } from '../services/soilMoistureService';
 import { savePlant } from '../services/storageService';
 import { getVolumeShortHint } from '../services/wateringVolumeHelp';
 import { FieldLabelWithVolumeHelp } from './WateringVolumeHelp';
+
+const plantCatalog = plantCatalogData as CatalogFlower[];
 
 type BlockId = 'basic' | 'conditions' | 'watering';
 
@@ -50,6 +55,15 @@ function toInput(plant: Plant): PlantInput {
     startDate: plant.startDate,
     catalogFlowerId: plant.catalogFlowerId
   };
+}
+
+function estimateForInput(input: PlantInput) {
+  const catalogFlower = input.catalogFlowerId
+    ? plantCatalog.find((flower) => flower.id === input.catalogFlowerId)
+    : undefined;
+  return catalogFlower
+    ? estimateFromCatalog(catalogFlower, input.careConditions)
+    : estimateWateringSchedule(7, input.wateringVolume, input.careConditions);
 }
 
 function optionLabel<T extends string>(
@@ -78,7 +92,7 @@ export function PlantDetailsEditor({ plant, onSaved }: PlantDetailsEditorProps) 
     if (!autoEstimate || editingBlock !== 'watering') {
       return;
     }
-    const estimate = estimateWateringSchedule(7, input.wateringVolume, input.careConditions);
+    const estimate = estimateForInput(input);
     setModifierHint(formatModifierHint(estimate.intervalModifier));
     setInput((current) => ({
       ...current,
@@ -115,11 +129,7 @@ export function PlantDetailsEditor({ plant, onSaved }: PlantDetailsEditorProps) 
     let toSave = input;
 
     if (block === 'conditions' && autoEstimate) {
-      const estimate = estimateWateringSchedule(
-        7,
-        input.wateringVolume,
-        input.careConditions
-      );
+      const estimate = estimateForInput(input);
       toSave = {
         ...input,
         summerWateringFrequencyDays: estimate.summerFrequencyDays,

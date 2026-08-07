@@ -47,6 +47,12 @@ export async function savePlant(input: PlantInput, existingId?: string): Promise
   };
 
   await db.plants.put(plant);
+
+  // Новое растение: старт = уже полито, иначе сразу «Полив сегодня».
+  if (!existing) {
+    await markWatered(plant.id, plant.startDate);
+  }
+
   return plant;
 }
 
@@ -173,6 +179,22 @@ export async function saveScheduleChange(input: ScheduleChangeInput): Promise<Sc
 
   await db.scheduleChanges.add(change);
   return change;
+}
+
+export async function deleteScheduleChangesForPlant(plantId: string): Promise<void> {
+  await db.scheduleChanges.where('plantId').equals(plantId).delete();
+}
+
+export async function deleteWateringEventsAfter(
+  plantId: string,
+  afterDateExclusive: string
+): Promise<void> {
+  const events = await listWateringEventsForPlant(plantId);
+  const toDelete = events.filter((event) => event.scheduledDate > afterDateExclusive);
+  if (toDelete.length === 0) {
+    return;
+  }
+  await db.wateringEvents.bulkDelete(toDelete.map((event) => event.id));
 }
 
 export async function resetAllData(): Promise<void> {

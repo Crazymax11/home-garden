@@ -12,7 +12,14 @@ import {
 } from './dateService';
 import { resolvePlantFrequencyOnDate } from './plantWateringUtils';
 import { resolveSoilDrynessTarget } from './soilMoistureService';
-import { getPlant, listPlants, markWatered, savePlant } from './storageService';
+import {
+  deleteScheduleChangesForPlant,
+  deleteWateringEventsAfter,
+  getPlant,
+  listPlants,
+  markWatered,
+  savePlant
+} from './storageService';
 
 const CALIBRATION_COMPLETE_KEY = 'initial-calibration-complete';
 
@@ -173,6 +180,8 @@ export async function applyPlantCalibration(
 
   const input = plantToInput(plant);
   input.startDate = lastWateredDate;
+  await deleteScheduleChangesForPlant(plantId);
+  await deleteWateringEventsAfter(plantId, lastWateredDate);
   await savePlant(input, plantId);
   await markWatered(plantId, lastWateredDate);
 }
