@@ -15,6 +15,10 @@
 - `roomHintsRu`: Russian room/place hints where this plant commonly lives.
 - `careNotesRu`: Russian care notes shown as helper text.
 - `warningNotesRu`: Russian warning notes, for example "не переливать".
+- `defaultSoilDrynessTarget`: when soil should be watered —
+  `keep_moist` (never fully dry), `top_dry` (top layer dry),
+  `mostly_dry` (mostly dry through), or `bone_dry` (fully dry). Defaults to
+  `top_dry` when omitted.
 - `seasonalAdjustments`: optional watering hints by season.
 
 ## JSON Example
@@ -27,6 +31,7 @@
     "aliasesRu": ["Фикус"],
     "defaultWateringFrequencyDays": 7,
     "defaultWateringVolume": "умеренно",
+    "defaultSoilDrynessTarget": "top_dry",
     "roomHintsRu": ["гостиная", "кабинет"],
     "careNotesRu": "Поливать после подсыхания верхнего слоя почвы.",
     "warningNotesRu": "Не любит сквозняки и перелив.",
@@ -40,6 +45,7 @@
     "nameRu": "Монстера",
     "defaultWateringFrequencyDays": 7,
     "defaultWateringVolume": "обильно",
+    "defaultSoilDrynessTarget": "top_dry",
     "roomHintsRu": ["гостиная"],
     "careNotesRu": "Любит рассеянный свет и умеренно влажную почву."
   }

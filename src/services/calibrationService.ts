@@ -11,6 +11,7 @@ import {
   todayIso
 } from './dateService';
 import { resolvePlantFrequencyOnDate } from './plantWateringUtils';
+import { resolveSoilDrynessTarget } from './soilMoistureService';
 import { getPlant, listPlants, markWatered, savePlant } from './storageService';
 
 const CALIBRATION_COMPLETE_KEY = 'initial-calibration-complete';
@@ -30,22 +31,22 @@ export const SOIL_MOISTURE_OPTIONS: SoilMoistureOption[] = [
   {
     level: 'wet',
     label: 'Земля влажная',
-    description: 'Недавно поливали или верхний слой ещё влажный'
+    description: 'Горшок тяжёлый, шпажка тёмная/влажная, верхний слой влажный'
   },
   {
     level: 'drying',
     label: 'Слегка подсыхает',
-    description: 'Поверхность сухая, но внутри ещё есть влага'
+    description: 'Поверхность сухая, внутри ещё влага (шпажка чуть влажная)'
   },
   {
     level: 'dry_soon',
     label: 'Суховато',
-    description: 'Земля заметно сухая — полив понадобится скоро'
+    description: 'Горшок заметно легче, земля светлее, шпажка почти сухая'
   },
   {
     level: 'needs_water',
     label: 'Сухая, пора полить',
-    description: 'Сухо на глубину пальца — полив нужен сейчас'
+    description: 'Горшок лёгкий, шпажка сухая по всей длине, земля отходит от стенок'
   }
 ];
 
@@ -150,6 +151,7 @@ function plantToInput(plant: Plant): PlantInput {
     winterWateringFrequencyDays: winter,
     wateringVolume: plant.wateringVolume,
     careConditions: plant.careConditions ?? { ...DEFAULT_CARE_CONDITIONS },
+    soilDrynessTarget: resolveSoilDrynessTarget(plant),
     startDate: plant.startDate,
     catalogFlowerId: plant.catalogFlowerId
   };

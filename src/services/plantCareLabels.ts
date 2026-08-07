@@ -4,6 +4,7 @@ import type {
   PotFit,
   PotMaterial,
   PotSize,
+  SoilDrynessTarget,
   SoilType
 } from '../types/watering';
 
@@ -55,3 +56,10 @@ export const WATERING_VOLUME_OPTIONS = [
   'умеренно-обильный',
   'обильный'
 ] as const;
+
+export const SOIL_DRYNESS_TARGET_OPTIONS: LabeledOption<SoilDrynessTarget>[] = [
+  { value: 'keep_moist', label: 'Держать влажной (не давать просыхать)' },
+  { value: 'top_dry', label: 'Поливать, когда верх подсох' },
+  { value: 'mostly_dry', label: 'Поливать, когда почти сухая' },
+  { value: 'bone_dry', label: 'Поливать только когда полностью сухая' }
+];

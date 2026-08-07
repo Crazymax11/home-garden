@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import plantCatalogData from '../data/plantCatalog.json';
-import type { CatalogFlower, Plant, PlantCareConditions, PlantInput } from '../types/watering';
-import { DEFAULT_CARE_CONDITIONS } from '../types/watering';
+import type { CatalogFlower, PlantCareConditions, PlantInput, SoilDrynessTarget } from '../types/watering';
+import { DEFAULT_CARE_CONDITIONS, DEFAULT_SOIL_DRYNESS_TARGET } from '../types/watering';
 import { FieldLabelWithVolumeHelp } from './WateringVolumeHelp';
 import {
   DRAINAGE_OPTIONS,
@@ -9,6 +9,7 @@ import {
   POT_FIT_OPTIONS,
   POT_MATERIAL_OPTIONS,
   POT_SIZE_OPTIONS,
+  SOIL_DRYNESS_TARGET_OPTIONS,
   SOIL_TYPE_OPTIONS,
   WATERING_VOLUME_OPTIONS
 } from '../services/plantCareLabels';
@@ -19,13 +20,14 @@ import {
   estimateWateringSchedule,
   formatModifierHint
 } from '../services/wateringEstimateService';
+import { resolveSoilDrynessTargetFromCatalog } from '../services/soilMoistureService';
 
 const plantCatalog = plantCatalogData as CatalogFlower[];
 
 interface PlantFormProps {
-  editingPlant?: Plant;
-  onSave: (input: PlantInput, existingId?: string) => Promise<void>;
-  onCancelEdit: () => void;
+  onSave: (input: PlantInput) => Promise<void>;
+  /** Без внешней карточки и заголовка — для оверлея. */
+  embedded?: boolean;
 }
 
 function buildEmptyInput(): PlantInput {
@@ -38,44 +40,17 @@ function buildEmptyInput(): PlantInput {
     winterWateringFrequencyDays: estimate.winterFrequencyDays,
     wateringVolume: estimate.wateringVolume,
     careConditions: { ...DEFAULT_CARE_CONDITIONS },
+    soilDrynessTarget: DEFAULT_SOIL_DRYNESS_TARGET,
     startDate: todayIso()
   };
 }
 
-export function PlantForm({ editingPlant, onSave, onCancelEdit }: PlantFormProps) {
+export function PlantForm({ onSave, embedded = false }: PlantFormProps) {
   const [input, setInput] = useState<PlantInput>(buildEmptyInput);
   const [error, setError] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [autoEstimate, setAutoEstimate] = useState(true);
   const [modifierHint, setModifierHint] = useState('');
-
-  useEffect(() => {
-    if (editingPlant) {
-      const careConditions = editingPlant.careConditions ?? { ...DEFAULT_CARE_CONDITIONS };
-      const summer =
-        editingPlant.summerWateringFrequencyDays ?? editingPlant.wateringFrequencyDays;
-      const winter =
-        editingPlant.winterWateringFrequencyDays ??
-        Math.round(editingPlant.wateringFrequencyDays * 1.42);
-
-      setInput({
-        name: editingPlant.name,
-        place: editingPlant.place,
-        wateringFrequencyDays: editingPlant.wateringFrequencyDays,
-        summerWateringFrequencyDays: summer,
-        winterWateringFrequencyDays: winter,
-        wateringVolume: editingPlant.wateringVolume,
-        careConditions,
-        startDate: editingPlant.startDate,
-        catalogFlowerId: editingPlant.catalogFlowerId
-      });
-      setAutoEstimate(false);
-    } else {
-      setInput(buildEmptyInput());
-      setAutoEstimate(true);
-    }
-    setError('');
-  }, [editingPlant]);
 
   useEffect(() => {
     if (!autoEstimate) {
@@ -110,7 +85,7 @@ export function PlantForm({ editingPlant, onSave, onCancelEdit }: PlantFormProps
 
     setIsSaving(true);
     try {
-      await onSave(input, editingPlant?.id);
+      await onSave(input);
       setInput(buildEmptyInput());
       setAutoEstimate(true);
       setError('');
@@ -135,7 +110,8 @@ export function PlantForm({ editingPlant, onSave, onCancelEdit }: PlantFormProps
     setInput({
       ...input,
       catalogFlowerId,
-      name: catalogFlower.nameRu
+      name: catalogFlower.nameRu,
+      soilDrynessTarget: resolveSoilDrynessTargetFromCatalog(catalogFlowerId)
     });
   }
 
@@ -152,8 +128,8 @@ export function PlantForm({ editingPlant, onSave, onCancelEdit }: PlantFormProps
   }
 
   return (
-    <form className="card form-grid" onSubmit={handleSubmit}>
-      <h2>{editingPlant ? 'Редактировать растение' : 'Добавить растение'}</h2>
+    <form className={embedded ? 'form-grid' : 'card form-grid'} onSubmit={handleSubmit}>
+      {!embedded && <h2>Добавить растение</h2>}
 
       <label className="field">
         <span>Выбрать из каталога</span>
@@ -292,6 +268,14 @@ export function PlantForm({ editingPlant, onSave, onCancelEdit }: PlantFormProps
           </select>
           <p className="volume-short-hint">{getVolumeShortHint(input.wateringVolume)}</p>
         </label>
+        <SelectField
+          label="Когда поливать по земле"
+          options={SOIL_DRYNESS_TARGET_OPTIONS}
+          value={input.soilDrynessTarget}
+          onChange={(soilDrynessTarget: SoilDrynessTarget) =>
+            setInput({ ...input, soilDrynessTarget })
+          }
+        />
       </section>
 
       <label className="field">
@@ -305,13 +289,8 @@ export function PlantForm({ editingPlant, onSave, onCancelEdit }: PlantFormProps
       {error && <p className="muted">{error}</p>}
       <div className="actions">
         <button disabled={isSaving} type="submit">
-          {editingPlant ? 'Сохранить изменения' : 'Добавить растение'}
+          Добавить растение
         </button>
-        {editingPlant && (
-          <button className="secondary" type="button" onClick={onCancelEdit}>
-            Отмена
-          </button>
-        )}
       </div>
     </form>
   );

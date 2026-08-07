@@ -4,8 +4,6 @@ import type {
   PlantInput,
   ScheduleChange,
   ScheduleChangeInput,
-  TripPlan,
-  TripPlanItem,
   WateringEvent
 } from '../types/watering';
 import { makeId, nowIso, todayIso } from './dateService';
@@ -39,6 +37,7 @@ export async function savePlant(input: PlantInput, existingId?: string): Promise
     winterWateringFrequencyDays: input.winterWateringFrequencyDays,
     wateringVolume: input.wateringVolume.trim(),
     careConditions: input.careConditions,
+    soilDrynessTarget: input.soilDrynessTarget,
     photoDataUrl: existing?.photoDataUrl,
     startDate: input.startDate,
     catalogFlowerId: input.catalogFlowerId,
@@ -127,11 +126,14 @@ export async function upsertWateringEvent(event: WateringEvent): Promise<Waterin
 export async function markWatered(
   plantId: string,
   scheduledDate: string,
-  options?: { trayEmptied?: boolean }
+  options?: { trayEmptied?: boolean; note?: string }
 ): Promise<WateringEvent> {
   const now = nowIso();
   const existing = await getWateringEventByPlantDate(plantId, scheduledDate);
   const trayEmptied = options?.trayEmptied ?? false;
+  const note =
+    options?.note ??
+    (trayEmptied ? 'Поддон слит / сухой' : existing?.note);
   const event: WateringEvent = {
     id: existing?.id ?? makeId('watering'),
     plantId,
@@ -139,7 +141,7 @@ export async function markWatered(
     status: 'completed',
     completedAt: now,
     source: existing?.source ?? 'generated',
-    note: trayEmptied ? 'Поддон слит / сухой' : existing?.note,
+    note,
     trayEmptied,
     createdAt: existing?.createdAt ?? now,
     updatedAt: now
@@ -173,43 +175,14 @@ export async function saveScheduleChange(input: ScheduleChangeInput): Promise<Sc
   return change;
 }
 
-export async function saveTripPlan(
-  plan: TripPlan,
-  items: TripPlanItem[]
-): Promise<void> {
-  await db.transaction('rw', db.tripPlans, db.tripPlanItems, async () => {
-    await db.tripPlans.put(plan);
-    await db.tripPlanItems.bulkPut(items);
-  });
-}
-
-export async function updateTripPlanStatus(
-  planId: string,
-  status: TripPlan['status']
-): Promise<void> {
-  const plan = await db.tripPlans.get(planId);
-  if (plan) {
-    await db.tripPlans.put({ ...plan, status });
-  }
-}
-
 export async function resetAllData(): Promise<void> {
   await db.transaction(
     'rw',
-    [
-      db.plants,
-      db.wateringEvents,
-      db.scheduleChanges,
-      db.tripPlans,
-      db.tripPlanItems,
-      db.metadata
-    ],
+    [db.plants, db.wateringEvents, db.scheduleChanges, db.metadata],
     async () => {
       await db.plants.clear();
       await db.wateringEvents.clear();
       await db.scheduleChanges.clear();
-      await db.tripPlans.clear();
-      await db.tripPlanItems.clear();
       await db.metadata.clear();
     }
   );

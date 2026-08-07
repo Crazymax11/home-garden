@@ -4,8 +4,6 @@ import { CalibrationWizard } from './components/CalibrationWizard';
 import { AppLayout } from './components/AppLayout';
 import { CalendarPage } from './pages/CalendarPage';
 import { HomePage } from './pages/HomePage';
-import { PlantsPage } from './pages/PlantsPage';
-import { TripPlannerPage } from './pages/TripPlannerPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { isCalibrationRequired, markCalibrationComplete } from './services/calibrationService';
 import { listPlants } from './services/storageService';
@@ -17,8 +15,6 @@ function AppRoutes() {
         <Route element={<AppLayout />}>
           <Route index element={<HomePage />} />
           <Route path="calendar" element={<CalendarPage />} />
-          <Route path="trip" element={<TripPlannerPage />} />
-          <Route path="plants" element={<PlantsPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate replace to="/" />} />
         </Route>

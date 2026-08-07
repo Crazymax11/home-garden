@@ -10,6 +10,7 @@ import { DEFAULT_CARE_CONDITIONS } from '../types/watering';
 import { nowIso, todayIso } from './dateService';
 import { resolveFrequencyForDate } from './wateringEstimateService';
 import { estimateFromCatalog } from './wateringEstimateService';
+import { resolveSoilDrynessTargetFromCatalog } from './soilMoistureService';
 import { resetAllData } from './storageService';
 
 const INITIAL_PLANTS_SEED_KEY = 'initial-plants-v2';
@@ -93,6 +94,7 @@ function buildPlantFromSeed(seed: InitialPlantSeed, startDate: string, now: stri
     winterWateringFrequencyDays,
     wateringVolume,
     careConditions,
+    soilDrynessTarget: resolveSoilDrynessTargetFromCatalog(seed.catalogFlowerId),
     startDate,
     catalogFlowerId: seed.catalogFlowerId,
     isArchived: false,

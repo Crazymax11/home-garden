@@ -1,7 +1,11 @@
 export type WateringStatus = 'planned' | 'completed' | 'skipped' | 'rescheduled';
+/** `trip-adjustment` retained for old local schedule records. */
 export type WateringSource = 'generated' | 'manual' | 'trip-adjustment';
-export type ScheduleChangeReason = 'manual-edit' | 'trip-adjustment' | 'wet-soil-adjustment';
-export type TripPlanStatus = 'preview' | 'accepted';
+export type ScheduleChangeReason =
+  | 'manual-edit'
+  | 'trip-adjustment'
+  | 'wet-soil-adjustment'
+  | 'dry-soil-adjustment';
 
 export type LightLevel = 'bright' | 'medium' | 'dim' | 'dark';
 export type PotSize = 'small' | 'medium' | 'large' | 'xlarge';
@@ -10,6 +14,11 @@ export type SoilType = 'universal' | 'peat' | 'drainage' | 'succulent';
 export type PotFit = 'fits' | 'too_big' | 'too_small';
 export type DrainagePractice = 'good' | 'tray_standing' | 'cache_pot';
 export type WateringVolume = 'скудный' | 'умеренный' | 'умеренно-обильный' | 'обильный';
+
+/** Насколько должна просохнуть земля перед поливом. */
+export type SoilDrynessTarget = 'keep_moist' | 'top_dry' | 'mostly_dry' | 'bone_dry';
+
+export const DEFAULT_SOIL_DRYNESS_TARGET: SoilDrynessTarget = 'top_dry';
 
 export interface PlantCareConditions {
   lightLevel: LightLevel;
@@ -39,6 +48,8 @@ export interface Plant {
   winterWateringFrequencyDays?: number;
   wateringVolume: string;
   careConditions?: PlantCareConditions;
+  /** Когда поливать по состоянию земли; если нет — резолвится из каталога / top_dry. */
+  soilDrynessTarget?: SoilDrynessTarget;
   photoDataUrl?: string;
   startDate: string;
   catalogFlowerId?: string;
@@ -55,6 +66,7 @@ export interface PlantInput {
   winterWateringFrequencyDays: number;
   wateringVolume: string;
   careConditions: PlantCareConditions;
+  soilDrynessTarget: SoilDrynessTarget;
   startDate: string;
   catalogFlowerId?: string;
 }
@@ -65,6 +77,7 @@ export interface CatalogFlower {
   aliasesRu?: string[];
   defaultWateringFrequencyDays: number;
   defaultWateringVolume: string;
+  defaultSoilDrynessTarget?: SoilDrynessTarget;
   defaultImageUrl?: string;
   roomHintsRu?: string[];
   careNotesRu?: string;
@@ -105,24 +118,6 @@ export interface ScheduleChangeInput {
   reason: ScheduleChangeReason;
 }
 
-export interface TripPlan {
-  id: string;
-  departureDate: string;
-  returnDate: string;
-  status: TripPlanStatus;
-  createdAt: string;
-}
-
-export interface TripPlanItem {
-  id: string;
-  tripPlanId: string;
-  plantId: string;
-  missedWateringCount: number;
-  missedDates: string[];
-  recommendation: string;
-  adjustToReturnDate: boolean;
-}
-
 export interface WateringOccurrence {
   id: string;
   plantId: string;
@@ -136,11 +131,6 @@ export interface WateringOccurrence {
   note?: string;
   trayEmptied?: boolean;
   persistedEventId?: string;
-}
-
-export interface TripPlanPreview {
-  plan: TripPlan;
-  items: TripPlanItem[];
 }
 
 export interface AppMetadata {

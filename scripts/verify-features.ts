@@ -6,10 +6,18 @@ import plantCatalog from '../src/data/plantCatalog.json';
 import plantProblems from '../src/data/plantProblems.json';
 import initialPlants from '../src/data/initialPlants.json';
 import {
+  calculateDrySoilFrequencyAdjustment,
   calculateWetSoilFrequencyAdjustment,
+  countRecentDrySoilEarlyWaterings,
   countRecentWetSoilPostpones,
+  DRY_SOIL_EARLY_NOTE,
   WET_SOIL_POSTPONE_NOTE
 } from '../src/services/wateringAdaptationService';
+import {
+  isReadyToWater,
+  resolveSoilDrynessTarget,
+  resolveSoilDrynessTargetFromCatalog
+} from '../src/services/soilMoistureService';
 import {
   estimateFromCatalog,
   estimateWateringSchedule,
@@ -80,8 +88,9 @@ for (const seed of initialPlants) {
 for (const flower of plantCatalog) {
   ok(`каталог ${flower.id} имеет defaultImageUrl`, Boolean(flower.defaultImageUrl));
   ok(
-    `каталог ${flower.id} URL начинается с https`,
-    flower.defaultImageUrl?.startsWith('https://') ?? false
+    `каталог ${flower.id} локальный ботанический скетч`,
+    flower.defaultImageUrl?.startsWith('/plants/') === true &&
+      flower.defaultImageUrl.endsWith('.png')
   );
 }
 
@@ -97,11 +106,11 @@ const scheffleraProblems = listProblemsForPlant(makePlant());
 ok('шеффлера: есть «Чернеют листья»', scheffleraProblems.some((p) => p.id === 'black-leaves-overwater'));
 ok('шеффлера: >= 3 симптома', scheffleraProblems.length >= 3);
 ok(
-  'фото шеффлеры из каталога',
-  getPlantDisplayImage(makePlant())?.includes('upload.wikimedia.org') ?? false
+  'скетч шеффлеры из каталога',
+  getPlantDisplayImage(makePlant())?.includes('/plants/schefflera.png') ?? false
 );
 ok(
-  'фото по имени без catalogFlowerId',
+  'скетч по имени без catalogFlowerId',
   getPlantDisplayImage(makePlant({ catalogFlowerId: undefined, name: 'Эпипремнум №1' })) !== undefined
 );
 
@@ -131,26 +140,27 @@ ok(
 );
 
 console.log('\n=== Адаптация «земля влажная» ===');
+const today = todayIso();
 const events: WateringEvent[] = [
   {
     id: 'e1',
     plantId: 'p1',
-    scheduledDate: '2026-06-01',
+    scheduledDate: addDaysIso(today, -20),
     status: 'skipped',
     source: 'generated',
     note: WET_SOIL_POSTPONE_NOTE,
-    createdAt: '2026-06-01',
-    updatedAt: '2026-06-01'
+    createdAt: addDaysIso(today, -20),
+    updatedAt: addDaysIso(today, -20)
   },
   {
     id: 'e2',
     plantId: 'p1',
-    scheduledDate: '2026-06-10',
+    scheduledDate: addDaysIso(today, -10),
     status: 'skipped',
     source: 'generated',
     note: WET_SOIL_POSTPONE_NOTE,
-    createdAt: '2026-06-10',
-    updatedAt: '2026-06-10'
+    createdAt: addDaysIso(today, -10),
+    updatedAt: addDaysIso(today, -10)
   }
 ];
 ok('count postpones', countRecentWetSoilPostpones(events) === 2);
@@ -193,8 +203,54 @@ ok(
     plantId: calPlant.id,
     mode: 'soil-check',
     soilMoisture: 'needs_water'
-  }) === addDaysIso(ref, -10)
+  }) === addDaysIso(todayIso(), -10)
 );
+
+console.log('\n=== Цель просушки и готовность к поливу ===');
+ok('каталог: замиокулькас → bone_dry', resolveSoilDrynessTargetFromCatalog('zamiokulkas') === 'bone_dry');
+ok('каталог: калатея → keep_moist', resolveSoilDrynessTargetFromCatalog('calathea-sanderiana') === 'keep_moist');
+ok('каталог: аглаонема → top_dry', resolveSoilDrynessTargetFromCatalog('aglaonema') === 'top_dry');
+ok(
+  'резолв из catalogFlowerId',
+  resolveSoilDrynessTarget({ catalogFlowerId: 'yucca' }) === 'bone_dry'
+);
+ok('keep_moist: drying готово', isReadyToWater('drying', 'keep_moist'));
+ok('keep_moist: wet рано', !isReadyToWater('wet', 'keep_moist'));
+ok('top_dry: dry_soon готово', isReadyToWater('dry_soon', 'top_dry'));
+ok('top_dry: drying рано', !isReadyToWater('drying', 'top_dry'));
+ok('mostly_dry: needs_water готово', isReadyToWater('needs_water', 'mostly_dry'));
+ok('mostly_dry: dry_soon рано', !isReadyToWater('dry_soon', 'mostly_dry'));
+ok('bone_dry: needs_water готово', isReadyToWater('needs_water', 'bone_dry'));
+ok('bone_dry: dry_soon рано', !isReadyToWater('dry_soon', 'bone_dry'));
+
+console.log('\n=== Адаптация «сухая раньше срока» ===');
+const earlyEvents: WateringEvent[] = [
+  {
+    id: 'd1',
+    plantId: 'p1',
+    scheduledDate: addDaysIso(today, -25),
+    status: 'completed',
+    source: 'manual',
+    note: DRY_SOIL_EARLY_NOTE,
+    createdAt: addDaysIso(today, -25),
+    updatedAt: addDaysIso(today, -25)
+  },
+  {
+    id: 'd2',
+    plantId: 'p1',
+    scheduledDate: addDaysIso(today, -12),
+    status: 'completed',
+    source: 'manual',
+    note: DRY_SOIL_EARLY_NOTE,
+    createdAt: addDaysIso(today, -12),
+    updatedAt: addDaysIso(today, -12)
+  }
+];
+ok('count early dry waterings', countRecentDrySoilEarlyWaterings(earlyEvents) === 2);
+const dryAdj = calculateDrySoilFrequencyAdjustment(7, 10, 2);
+ok('dry adjustment −1 day at 2 signals', dryAdj.summerDelta === -1);
+ok('dry adjustment floor', calculateDrySoilFrequencyAdjustment(3, 4, 10).summerDays === 3);
+ok('dry winter floor', calculateDrySoilFrequencyAdjustment(3, 4, 10).winterDays === 4);
 
 console.log(`\n=== Итого: ${passed} passed, ${failed} failed ===\n`);
 process.exit(failed > 0 ? 1 : 0);

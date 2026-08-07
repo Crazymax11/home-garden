@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
+    "stickers:niimbot": "tsx scripts/generate-niimbot-stickers.ts",
     "cap:sync": "cap sync android",
     "apk:debug": "npm run build && cap sync android && cd android && JAVA_HOME=\"${JAVA_HOME:-/opt/homebrew/opt/openjdk@21}\" ANDROID_HOME=\"${ANDROID_HOME:-/opt/homebrew/share/android-commandlinetools}\" ANDROID_SDK_ROOT=\"${ANDROID_SDK_ROOT:-$ANDROID_HOME}\" ./gradlew assembleDebug"
   },

@@ -1,104 +1,114 @@
-import { useEffect, useState } from 'react';
-import { syncWateringReminders } from '../services/notificationService';
-import { getNotificationSettings } from '../services/notificationSettingsService';
-import { DueWateringList } from '../components/DueWateringList';
-import {
-  formatAdjustmentMessage
-} from '../services/wateringAdaptationService';
-import {
-  getDueWaterings,
-  markWatered,
-  postponeWatering
-} from '../services/scheduleService';
-import type { WateringOccurrence } from '../types/watering';
-
-export function HomePage() {
-  const [dueEvents, setDueEvents] = useState<WateringOccurrence[]>([]);
-  const [activeEventKey, setActiveEventKey] = useState<string | undefined>();
-  const [statusMessage, setStatusMessage] = useState('');
-
-  async function refresh() {
-    setDueEvents(await getDueWaterings());
-  }
-
-  useEffect(() => {
-    void refresh();
-  }, []);
-
-  async function refreshAfterAction() {
-    await refresh();
-    const settings = await getNotificationSettings();
-    if (settings.enabled) {
-      await syncWateringReminders();
-    }
-  }
-
-  async function handleMarkWatered(
-    event: WateringOccurrence,
-    details: { trayEmptied: boolean }
-  ) {
-    const eventKey = `${event.plantId}:${event.scheduledDate}`;
-    setActiveEventKey(eventKey);
-    setStatusMessage('');
-    setDueEvents((current) =>
-      current.filter((item) => `${item.plantId}:${item.scheduledDate}` !== eventKey)
-    );
-
-    try {
-      await markWatered(event.plantId, event.scheduledDate, {
-        trayEmptied: details.trayEmptied
-      });
-      setStatusMessage(`Полив записан: ${event.plantName}.`);
-      await refreshAfterAction();
-    } catch (error) {
-      setStatusMessage(`Не удалось отметить полив: ${formatErrorMessage(error)}.`);
-      await refreshAfterAction();
-    } finally {
-      setActiveEventKey(undefined);
-    }
-  }
-
-  async function handlePostpone(event: WateringOccurrence, postponeDays: number) {
-    const eventKey = `${event.plantId}:${event.scheduledDate}`;
-    setActiveEventKey(eventKey);
-    setStatusMessage('');
-    setDueEvents((current) => current.filter((item) => item.plantId !== event.plantId));
-
-    try {
-      const result = await postponeWatering(event.plantId, postponeDays);
-      setStatusMessage(
-        formatAdjustmentMessage(event.plantName, postponeDays, result.adjustment)
-      );
-      await refreshAfterAction();
-    } catch (error) {
-      setStatusMessage(`Не удалось отложить полив: ${formatErrorMessage(error)}.`);
-      await refreshAfterAction();
-    } finally {
-      setActiveEventKey(undefined);
-    }
-  }
-
-  return (
-    <main className="grid">
-      <section className="card">
-        <h2>Полить сегодня ({dueEvents.length})</h2>
-        {statusMessage && <p className="success-message">{statusMessage}</p>}
-        <DueWateringList
-          activeEventKey={activeEventKey}
-          events={dueEvents}
-          onMarkWatered={handleMarkWatered}
-          onPostpone={handlePostpone}
-        />
-      </section>
-    </main>
-  );
-}
-
-function formatErrorMessage(error: unknown): string {
-  if (error instanceof Error && error.message) {
-    return error.message;
-  }
-
-  return 'попробуйте ещё раз';
-}
-
+import { useEffect, useState } from 'react';
+
+import { HomePlantList, type HomeScheduleInfo } from '../components/HomePlantList';
+import { OverlayPanel } from '../components/OverlayPanel';
+import { PlantCard } from '../components/PlantCard';
+import { addDaysIso, todayIso } from '../services/dateService';
+import { syncWateringReminders } from '../services/notificationService';
+import { getNotificationSettings } from '../services/notificationSettingsService';
+import { getPlantHistory, getUpcomingWaterings } from '../services/scheduleService';
+import { archivePlant, listPlants } from '../services/storageService';
+import type { Plant, WateringOccurrence } from '../types/watering';
+
+export function HomePage() {
+  const [plants, setPlants] = useState<Plant[]>([]);
+  const [scheduleByPlantId, setScheduleByPlantId] = useState<Record<string, HomeScheduleInfo>>({});
+  const [roomFilter, setRoomFilter] = useState<string | null>(null);
+  const [statusMessage, setStatusMessage] = useState('');
+  const [selectedPlant, setSelectedPlant] = useState<Plant | undefined>();
+  const [history, setHistory] = useState<WateringOccurrence[]>([]);
+
+  async function refresh() {
+    const today = todayIso();
+    const [loadedPlants, upcoming] = await Promise.all([
+      listPlants(),
+      getUpcomingWaterings('1900-01-01', addDaysIso(today, 90))
+    ]);
+    const scheduleMap: Record<string, HomeScheduleInfo> = {};
+    for (const event of upcoming) {
+      if (event.status !== 'planned') {
+        continue;
+      }
+      const existing = scheduleMap[event.plantId];
+      if (!existing || event.scheduledDate < existing.scheduledDate) {
+        scheduleMap[event.plantId] = { scheduledDate: event.scheduledDate };
+      }
+    }
+    setPlants(loadedPlants);
+    setScheduleByPlantId(scheduleMap);
+  }
+
+  useEffect(() => {
+    void refresh();
+  }, []);
+
+  async function refreshAfterAction() {
+    await refresh();
+    const settings = await getNotificationSettings();
+    if (settings.enabled) {
+      await syncWateringReminders();
+    }
+  }
+
+  async function handleSoilCheckDone(message: string) {
+    setStatusMessage(message);
+    await refreshAfterAction();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function handleOpenCard(plant: Plant) {
+    setSelectedPlant(plant);
+    setHistory(await getPlantHistory(plant.id));
+  }
+
+  async function handlePlantUpdated(plant: Plant) {
+    setSelectedPlant(plant);
+    await refreshAfterAction();
+    setHistory(await getPlantHistory(plant.id));
+  }
+
+  async function handleArchive(plantId: string) {
+    await archivePlant(plantId);
+    setSelectedPlant(undefined);
+    setHistory([]);
+    await refreshAfterAction();
+  }
+
+  function handleCloseCard() {
+    setSelectedPlant(undefined);
+    setHistory([]);
+  }
+
+  return (
+    <main className="grid">
+      <section className="card">
+        {statusMessage && (
+          <p className="success-message home-status-banner" role="status">
+            {statusMessage}
+          </p>
+        )}
+
+        <HomePlantList
+          plants={plants}
+          roomFilter={roomFilter}
+          scheduleByPlantId={scheduleByPlantId}
+          onOpenCard={handleOpenCard}
+          onRoomFilterChange={setRoomFilter}
+          onSoilCheckDone={(message) => void handleSoilCheckDone(message)}
+        />
+      </section>
+
+      {selectedPlant && (
+        <OverlayPanel ariaLabel={`Карточка: ${selectedPlant.name}`} onClose={handleCloseCard}>
+          <PlantCard
+            history={history}
+            plant={selectedPlant}
+            onArchive={handleArchive}
+            onClose={handleCloseCard}
+            onPlantUpdated={handlePlantUpdated}
+          />
+        </OverlayPanel>
+      )}
+    </main>
+  );
+}

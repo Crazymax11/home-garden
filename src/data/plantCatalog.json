@@ -4,203 +4,221 @@
     "nameRu": "Замиокулькас",
     "defaultWateringFrequencyDays": 20,
     "defaultWateringVolume": "умеренный",
+    "defaultSoilDrynessTarget": "bone_dry",
     "roomHintsRu": [
       "кабинет"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 14-20 дней. Перед поливом проверяйте просушку грунта.",
     "warningNotesRu": "Безопаснее немного недолить, чем перелить.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Zamioculcas_zamiifolia_1.jpg/330px-Zamioculcas_zamiifolia_1.jpg"
+    "defaultImageUrl": "/plants/zamiokulkas.png"
   },
   {
     "id": "aglaonema",
     "nameRu": "Аглаонема",
     "defaultWateringFrequencyDays": 10,
     "defaultWateringVolume": "умеренный",
+    "defaultSoilDrynessTarget": "top_dry",
     "roomHintsRu": [
       "кабинет"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 7-10 дней.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Aglaonema_commutatum2.jpg/330px-Aglaonema_commutatum2.jpg"
+    "defaultImageUrl": "/plants/aglaonema.png"
   },
   {
     "id": "epipremnum",
     "nameRu": "Эпипремнум",
     "defaultWateringFrequencyDays": 9,
     "defaultWateringVolume": "умеренный",
+    "defaultSoilDrynessTarget": "top_dry",
     "roomHintsRu": [
       "кабинет",
       "спальня"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 7-9 дней.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Money_Plant_%28Epipremnum_aureum%29_4.jpg/330px-Money_Plant_%28Epipremnum_aureum%29_4.jpg"
+    "defaultImageUrl": "/plants/epipremnum.png"
   },
   {
     "id": "hedera",
     "nameRu": "Хедера",
     "defaultWateringFrequencyDays": 7,
     "defaultWateringVolume": "умеренный",
+    "defaultSoilDrynessTarget": "keep_moist",
     "roomHintsRu": [
       "кабинет"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 5-7 дней.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Hedera_helix_Dover.jpg/330px-Hedera_helix_Dover.jpg"
+    "defaultImageUrl": "/plants/hedera.png"
   },
   {
     "id": "calathea-sanderiana",
     "nameRu": "Калатея сандериана",
     "defaultWateringFrequencyDays": 6,
     "defaultWateringVolume": "умеренный",
+    "defaultSoilDrynessTarget": "keep_moist",
     "roomHintsRu": [
       "кабинет, на окне"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 4-6 дней.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Goeppertia_ornata_herbarium.jpg/330px-Goeppertia_ornata_herbarium.jpg"
+    "defaultImageUrl": "/plants/calathea-sanderiana.png"
   },
   {
     "id": "dracaena-marginata",
     "nameRu": "Драцена маргината",
     "defaultWateringFrequencyDays": 10,
     "defaultWateringVolume": "умеренный",
+    "defaultSoilDrynessTarget": "mostly_dry",
     "roomHintsRu": [
       "детская"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 7-10 дней.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Dracaena_reflexa.JPG/330px-Dracaena_reflexa.JPG"
+    "defaultImageUrl": "/plants/dracaena-marginata.png"
   },
   {
     "id": "diffenbachia",
     "nameRu": "Диффенбахия",
     "defaultWateringFrequencyDays": 9,
     "defaultWateringVolume": "умеренный",
+    "defaultSoilDrynessTarget": "top_dry",
     "roomHintsRu": [
       "зал, на подоконнике"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 7-9 дней.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Dieffenbachia_oerstedii_kz2.jpg/330px-Dieffenbachia_oerstedii_kz2.jpg"
+    "defaultImageUrl": "/plants/diffenbachia.png"
   },
   {
     "id": "schefflera",
     "nameRu": "Шеффлера",
     "defaultWateringFrequencyDays": 8,
     "defaultWateringVolume": "умеренно-обильный",
+    "defaultSoilDrynessTarget": "mostly_dry",
     "roomHintsRu": [
       "зал, на подоконнике"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 6-8 дней.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Octopus_Tree_%28Schefflera_actinophylla%29_at_Hyderabad%2C_AP_W_283.jpg/330px-Octopus_Tree_%28Schefflera_actinophylla%29_at_Hyderabad%2C_AP_W_283.jpg"
+    "defaultImageUrl": "/plants/schefflera.png"
   },
   {
     "id": "philodendron",
     "nameRu": "Филодендрон",
     "defaultWateringFrequencyDays": 9,
     "defaultWateringVolume": "умеренный",
+    "defaultSoilDrynessTarget": "top_dry",
     "roomHintsRu": [
       "зал, на подоконнике"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 7-9 дней.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Philodendron_scandens_subsp_oxycardium2.jpg/330px-Philodendron_scandens_subsp_oxycardium2.jpg"
+    "defaultImageUrl": "/plants/philodendron.png"
   },
   {
     "id": "kalanchoe",
     "nameRu": "Каланхоэ",
     "defaultWateringFrequencyDays": 10,
     "defaultWateringVolume": "умеренный",
+    "defaultSoilDrynessTarget": "bone_dry",
     "roomHintsRu": [
       "зал, на подоконнике"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 7-10 дней. Перед поливом проверяйте просушку грунта.",
     "warningNotesRu": "Безопаснее немного недолить, чем перелить.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Kalanchoe_blossfeldiana_3.jpg/330px-Kalanchoe_blossfeldiana_3.jpg"
+    "defaultImageUrl": "/plants/kalanchoe.png"
   },
   {
     "id": "yucca-enkel",
     "nameRu": "Юкка Энкель",
     "defaultWateringFrequencyDays": 14,
     "defaultWateringVolume": "умеренный",
+    "defaultSoilDrynessTarget": "bone_dry",
     "roomHintsRu": [
       "зал, рядом с окном"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 10-14 дней. Перед поливом проверяйте просушку грунта.",
     "warningNotesRu": "Безопаснее немного недолить, чем перелить.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Yucca_gigantea_-_Jard%C3%ADn_Bot%C3%A1nico_Canario_Viera_y_Clavijo_-_Gran_Canaria.jpg/330px-Yucca_gigantea_-_Jard%C3%ADn_Bot%C3%A1nico_Canario_Viera_y_Clavijo_-_Gran_Canaria.jpg"
+    "defaultImageUrl": "/plants/yucca.png"
   },
   {
     "id": "schefflera-large",
     "nameRu": "Шеффлера большая",
     "defaultWateringFrequencyDays": 9,
     "defaultWateringVolume": "обильный",
+    "defaultSoilDrynessTarget": "mostly_dry",
     "roomHintsRu": [
       "зал, рядом с окном"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 7-9 дней.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Octopus_Tree_%28Schefflera_actinophylla%29_at_Hyderabad%2C_AP_W_283.jpg/330px-Octopus_Tree_%28Schefflera_actinophylla%29_at_Hyderabad%2C_AP_W_283.jpg"
+    "defaultImageUrl": "/plants/schefflera.png"
   },
   {
     "id": "fatsia-japonica",
     "nameRu": "Фатсия японская",
     "defaultWateringFrequencyDays": 7,
     "defaultWateringVolume": "умеренный",
+    "defaultSoilDrynessTarget": "keep_moist",
     "roomHintsRu": [
       "зал"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 5-7 дней.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Old_Fatsia_japonica_with_blosems.jpg/330px-Old_Fatsia_japonica_with_blosems.jpg"
+    "defaultImageUrl": "/plants/fatsia-japonica.png"
   },
   {
     "id": "spathiphyllum",
     "nameRu": "Спатифиллум",
     "defaultWateringFrequencyDays": 6,
     "defaultWateringVolume": "обильный",
+    "defaultSoilDrynessTarget": "keep_moist",
     "roomHintsRu": [
       "зал, у окна"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 4-6 дней.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Peace_lily_-_1_-_cropped.jpg/330px-Peace_lily_-_1_-_cropped.jpg"
+    "defaultImageUrl": "/plants/spathiphyllum.png"
   },
   {
     "id": "howea",
     "nameRu": "Ховея",
     "defaultWateringFrequencyDays": 9,
     "defaultWateringVolume": "умеренный",
+    "defaultSoilDrynessTarget": "top_dry",
     "roomHintsRu": [
       "прихожая"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 7-9 дней.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Howea_forsteriana_Lord_Howe_Island.jpg/330px-Howea_forsteriana_Lord_Howe_Island.jpg"
+    "defaultImageUrl": "/plants/howea.png"
   },
   {
     "id": "ficus-benjamina",
     "nameRu": "Фикус Бенджамина",
     "defaultWateringFrequencyDays": 10,
     "defaultWateringVolume": "обильный",
+    "defaultSoilDrynessTarget": "top_dry",
     "roomHintsRu": [
       "спальня"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 7-10 дней.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Starr-080608-7576-Ficus_benjamina-habit_with_Laysan_albatross-Gym_Sand_Island-Midway_Atoll_%2824823189861%29.jpg/330px-Starr-080608-7576-Ficus_benjamina-habit_with_Laysan_albatross-Gym_Sand_Island-Midway_Atoll_%2824823189861%29.jpg"
+    "defaultImageUrl": "/plants/ficus-benjamina.png"
   },
   {
     "id": "anthurium",
     "nameRu": "Антуриум",
     "defaultWateringFrequencyDays": 7,
     "defaultWateringVolume": "умеренный",
+    "defaultSoilDrynessTarget": "keep_moist",
     "roomHintsRu": [
       "спальня, около окна"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 5-7 дней.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/AnthuriumAndraenum.jpg/330px-AnthuriumAndraenum.jpg"
+    "defaultImageUrl": "/plants/anthurium.png"
   },
   {
     "id": "yucca",
     "nameRu": "Юкка",
     "defaultWateringFrequencyDays": 14,
     "defaultWateringVolume": "умеренный",
+    "defaultSoilDrynessTarget": "bone_dry",
     "roomHintsRu": [
       "спальня, на окне",
       "кухня, на окне"
     ],
     "careNotesRu": "Ориентир полива: 1 раз в 10-14 дней. Перед поливом проверяйте просушку грунта.",
     "warningNotesRu": "Безопаснее немного недолить, чем перелить.",
-    "defaultImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Yucca_gigantea_-_Jard%C3%ADn_Bot%C3%A1nico_Canario_Viera_y_Clavijo_-_Gran_Canaria.jpg/330px-Yucca_gigantea_-_Jard%C3%ADn_Bot%C3%A1nico_Canario_Viera_y_Clavijo_-_Gran_Canaria.jpg"
+    "defaultImageUrl": "/plants/yucca.png"
   }
 ]

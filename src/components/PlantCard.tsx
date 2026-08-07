@@ -1,49 +1,30 @@
 import type { Plant, WateringOccurrence } from '../types/watering';
-import { activeSeasonLabel } from '../services/plantWateringUtils';
-import { savePlantPhoto } from '../services/plantProblemService';
-import { applyScheduleChange } from '../services/scheduleService';
-import { getPlant, updatePlantPhoto } from '../services/storageService';
+import { PlantDetailsEditor } from './PlantDetailsEditor';
 import { PlantHistory } from './PlantHistory';
 import { PlantPhoto } from './PlantPhoto';
 import { PlantProblemAdvisor } from './PlantProblemAdvisor';
-import { ScheduleEditForm } from './ScheduleEditForm';
 
 interface PlantCardProps {
   plant: Plant;
   history: WateringOccurrence[];
   onPlantUpdated: (plant: Plant) => void;
-  onEdit: (plant: Plant) => void;
+  onArchive: (plantId: string) => Promise<void>;
   onClose: () => void;
-}
-
-function formatSeasonSchedule(plant: Plant): string {
-  const summer = plant.summerWateringFrequencyDays ?? plant.wateringFrequencyDays;
-  const winter = plant.winterWateringFrequencyDays ?? Math.round(summer * 1.42);
-  const season = activeSeasonLabel();
-
-  if (season === 'summer') {
-    return `Лето: каждые ${plant.wateringFrequencyDays} дн. · зима: ${winter} дн.`;
-  }
-  if (season === 'winter') {
-    return `Зима: каждые ${plant.wateringFrequencyDays} дн. · лето: ${summer} дн.`;
-  }
-  return `Межсезонье: ${plant.wateringFrequencyDays} дн. (лето ${summer} / зима ${winter})`;
 }
 
 export function PlantCard({
   plant,
   history,
   onPlantUpdated,
-  onEdit,
+  onArchive,
   onClose
 }: PlantCardProps) {
-  async function handlePhotoChange(photoDataUrl?: string) {
-    const updated = photoDataUrl
-      ? await savePlantPhoto(plant.id, photoDataUrl)
-      : await updatePlantPhoto(plant.id, undefined);
-    if (updated) {
-      onPlantUpdated(updated);
+  async function handleArchive() {
+    const confirmed = window.confirm(`Отправить «${plant.name}» в архив?`);
+    if (!confirmed) {
+      return;
     }
+    await onArchive(plant.id);
   }
 
   return (
@@ -58,33 +39,19 @@ export function PlantCard({
         </button>
       </header>
 
-      <PlantPhoto plant={plant} onPhotoChange={handlePhotoChange} />
-
-      <div className="plant-card-summary">
-        <p>{formatSeasonSchedule(plant)}</p>
-        <p className="muted">Объём: {plant.wateringVolume}</p>
-      </div>
+      <PlantPhoto plant={plant} />
 
       <PlantProblemAdvisor plant={plant} onPlantUpdated={onPlantUpdated} />
 
-      <div className="actions">
-        <button className="secondary" type="button" onClick={() => onEdit(plant)}>
-          Изменить
-        </button>
-      </div>
-
-      <ScheduleEditForm
-        plant={plant}
-        onSave={async (input) => {
-          await applyScheduleChange(input);
-          const refreshed = await getPlant(plant.id);
-          if (refreshed) {
-            onPlantUpdated(refreshed);
-          }
-        }}
-      />
+      <PlantDetailsEditor plant={plant} onSaved={onPlantUpdated} />
 
       <PlantHistory plant={plant} history={history} />
+
+      <div className="actions">
+        <button className="danger" type="button" onClick={() => void handleArchive()}>
+          В архив
+        </button>
+      </div>
     </section>
   );
 }

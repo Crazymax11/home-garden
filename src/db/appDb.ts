@@ -3,8 +3,6 @@ import type {
   AppMetadata,
   Plant,
   ScheduleChange,
-  TripPlan,
-  TripPlanItem,
   WateringEvent
 } from '../types/watering';
 
@@ -12,8 +10,6 @@ export class HomeGardenDb extends Dexie {
   plants!: EntityTable<Plant, 'id'>;
   wateringEvents!: EntityTable<WateringEvent, 'id'>;
   scheduleChanges!: EntityTable<ScheduleChange, 'id'>;
-  tripPlans!: EntityTable<TripPlan, 'id'>;
-  tripPlanItems!: EntityTable<TripPlanItem, 'id'>;
   metadata!: EntityTable<AppMetadata, 'key'>;
 
   constructor() {
@@ -34,6 +30,11 @@ export class HomeGardenDb extends Dexie {
       tripPlans: 'id, departureDate, returnDate, status',
       tripPlanItems: 'id, tripPlanId, plantId',
       metadata: 'key'
+    });
+
+    this.version(4).stores({
+      tripPlans: null,
+      tripPlanItems: null
     });
   }
 }

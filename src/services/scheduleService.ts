@@ -18,9 +18,20 @@ import {
 } from './dateService';
 import { resolvePlantFrequencyOnDate } from './plantWateringUtils';
 import { resolveFrequencyForDate } from './wateringEstimateService';
+import type { SoilMoistureLevel } from './calibrationService';
 import {
+  formatSoilCheckHint,
+  isReadyToWater,
+  resolveSoilDrynessTarget
+} from './soilMoistureService';
+import {
+  calculateDrySoilFrequencyAdjustment,
   calculateWetSoilFrequencyAdjustment,
+  countRecentDrySoilEarlyWaterings,
   countRecentWetSoilPostpones,
+  DRY_SOIL_EARLY_NOTE,
+  formatDrySoilAdjustmentMessage,
+  formatAdjustmentMessage,
   WET_SOIL_POSTPONE_NOTE,
   type FrequencyAdjustment
 } from './wateringAdaptationService';
@@ -79,7 +90,7 @@ export async function getDueWaterings(date: string = todayIso()): Promise<Wateri
 export async function markWatered(
   plantId: string,
   scheduledDate: string,
-  options?: { trayEmptied?: boolean }
+  options?: { trayEmptied?: boolean; note?: string }
 ): Promise<WateringEvent> {
   return persistWatered(plantId, scheduledDate, options);
 }
@@ -89,6 +100,23 @@ const POSTPONE_NOTE = WET_SOIL_POSTPONE_NOTE;
 export interface PostponeWateringResult {
   nextWateringDate: string;
   adjustment: FrequencyAdjustment;
+}
+
+export interface SoilCheckAssessment {
+  readyToWater: boolean;
+  isDue: boolean;
+  wasEarly: boolean;
+  nextScheduledDate?: string;
+  hint: string;
+}
+
+export interface ApplySoilCheckResult {
+  assessment: SoilCheckAssessment;
+  watered: boolean;
+  postponed: boolean;
+  nextWateringDate?: string;
+  adjustment?: FrequencyAdjustment;
+  message: string;
 }
 
 export async function postponeWatering(
@@ -154,6 +182,145 @@ export async function postponeWatering(
   });
 
   return { nextWateringDate, adjustment };
+}
+
+export async function assessSoilCheck(
+  plantId: string,
+  level: SoilMoistureLevel
+): Promise<SoilCheckAssessment> {
+  const plant = await getPlant(plantId);
+  if (!plant) {
+    throw new Error('Растение не найдено.');
+  }
+
+  const today = todayIso();
+  const target = resolveSoilDrynessTarget(plant);
+  const readyToWater = isReadyToWater(level, target);
+  const dueEvents = (await getDueWaterings(today)).filter((event) => event.plantId === plantId);
+  const isDue = dueEvents.length > 0;
+
+  let nextScheduledDate: string | undefined = dueEvents[0]?.scheduledDate;
+  if (!nextScheduledDate) {
+    const upcoming = await getUpcomingWaterings(today, addDaysIso(today, 90));
+    const next = upcoming.find(
+      (event) => event.plantId === plantId && event.status === 'planned'
+    );
+    nextScheduledDate = next?.scheduledDate;
+  }
+
+  const wasEarly = readyToWater && Boolean(nextScheduledDate && isIsoAfter(nextScheduledDate, today));
+
+  return {
+    readyToWater,
+    isDue,
+    wasEarly,
+    nextScheduledDate,
+    hint: formatSoilCheckHint(level, target)
+  };
+}
+
+/**
+ * Проверка земли на карточке растения.
+ * action: water — полить сейчас (с укорочением интервала, если раньше графика);
+ * postpone — отложить (только если день полива уже наступил и земля ещё не готова).
+ */
+export async function applySoilCheck(
+  plantId: string,
+  level: SoilMoistureLevel,
+  action: 'water' | 'postpone',
+  postponeDays: number = 1
+): Promise<ApplySoilCheckResult> {
+  const plant = await getPlant(plantId);
+  if (!plant) {
+    throw new Error('Растение не найдено.');
+  }
+
+  const assessment = await assessSoilCheck(plantId, level);
+
+  if (action === 'postpone') {
+    if (assessment.readyToWater) {
+      throw new Error('По цели уже пора поливать — лучше записать полив, а не откладывать.');
+    }
+    if (!assessment.isDue) {
+      throw new Error('Полив ещё не по графику — откладывать нечего.');
+    }
+
+    const result = await postponeWatering(plantId, postponeDays);
+    return {
+      assessment,
+      watered: false,
+      postponed: true,
+      nextWateringDate: result.nextWateringDate,
+      adjustment: result.adjustment,
+      message: formatAdjustmentMessage(plant.name, postponeDays, result.adjustment)
+    };
+  }
+
+  if (!assessment.readyToWater) {
+    throw new Error(assessment.hint);
+  }
+
+  const today = todayIso();
+  const summerDays = plant.summerWateringFrequencyDays ?? plant.wateringFrequencyDays;
+  const winterDays =
+    plant.winterWateringFrequencyDays ?? Math.max(4, Math.round(summerDays * 1.42));
+
+  let adjustment: FrequencyAdjustment = {
+    summerDays,
+    winterDays,
+    summerDelta: 0,
+    winterDelta: 0,
+    recentSignalCount: 0
+  };
+
+  const dueEvents = (await getDueWaterings(today)).filter((event) => event.plantId === plantId);
+  const wateringNote = assessment.wasEarly ? DRY_SOIL_EARLY_NOTE : undefined;
+
+  if (dueEvents.length > 0) {
+    // Закрываем все сегодняшние/просроченные поливы этого растения.
+    for (const event of dueEvents) {
+      await persistWatered(plantId, event.scheduledDate, { note: wateringNote });
+    }
+  } else {
+    await persistWatered(plantId, today, { note: wateringNote });
+  }
+
+  if (assessment.wasEarly) {
+    const plantEvents = await listWateringEventsForPlant(plantId);
+    const recentEarlyCount = countRecentDrySoilEarlyWaterings(plantEvents);
+    adjustment = calculateDrySoilFrequencyAdjustment(summerDays, winterDays, recentEarlyCount);
+
+    if (adjustment.summerDelta < 0 || adjustment.winterDelta < 0) {
+      await updatePlantWateringFrequencies(
+        plantId,
+        adjustment.summerDays,
+        adjustment.winterDays
+      );
+    }
+  }
+
+  const nextFrequency = resolveFrequencyForDate(
+    adjustment.summerDays,
+    adjustment.winterDays,
+    today
+  );
+  const nextWateringDate = addDaysIso(today, nextFrequency);
+  await saveScheduleChange({
+    plantId,
+    effectiveFromDate: today,
+    nextWateringDate,
+    wateringFrequencyDays: nextFrequency,
+    reason: assessment.wasEarly ? 'dry-soil-adjustment' : 'manual-edit'
+  });
+
+  return {
+    assessment,
+    watered: true,
+    postponed: false,
+    nextWateringDate,
+    adjustment,
+    message: formatDrySoilAdjustmentMessage(plant.name, assessment.wasEarly, adjustment)
+  };
 }
 
 export async function applyScheduleChange(

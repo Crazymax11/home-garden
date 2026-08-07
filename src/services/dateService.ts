@@ -86,6 +86,11 @@ export function formatDisplayDate(value: string): string {
   return format(parseIsoDate(value), 'd MMMM yyyy', { locale: ru });
 }
 
+/** «7 августа» — день и месяц без года. */
+export function formatDayMonth(value: string): string {
+  return format(parseIsoDate(value), 'd MMMM', { locale: ru });
+}
+
 export function formatMonthTitle(value: string): string {
   return format(parseIsoDate(value), 'LLLL yyyy', { locale: ru });
 }

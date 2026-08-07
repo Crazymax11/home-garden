@@ -5,6 +5,7 @@ import type { CatalogFlower, Plant, PlantInput } from '../types/watering';
 import { DEFAULT_CARE_CONDITIONS } from '../types/watering';
 import { todayIso } from './dateService';
 import { WATERING_VOLUME_OPTIONS } from './plantCareLabels';
+import { resolveSoilDrynessTarget } from './soilMoistureService';
 import { getPlant, savePlant, updatePlantPhoto } from './storageService';
 import { saveScheduleChange } from './storageService';
 import { resolveFrequencyForDate } from './wateringEstimateService';
@@ -78,6 +79,7 @@ function plantToInput(plant: Plant): PlantInput {
     winterWateringFrequencyDays: winter,
     wateringVolume: plant.wateringVolume,
     careConditions: plant.careConditions ?? { ...DEFAULT_CARE_CONDITIONS },
+    soilDrynessTarget: resolveSoilDrynessTarget(plant),
     startDate: plant.startDate,
     catalogFlowerId: plant.catalogFlowerId
   };
