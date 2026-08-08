@@ -41,7 +41,7 @@ import {
   resolveCalibrationLastWateredDate
 } from '../src/services/calibrationService';
 import { DEFAULT_CARE_CONDITIONS, type Plant, type WateringEvent } from '../src/types/watering';
-import { addDaysIso, todayIso } from '../src/services/dateService';
+import { addDaysIso, daysBetween, todayIso, wateringDisplayDate } from '../src/services/dateService';
 
 let passed = 0;
 let failed = 0;
@@ -251,6 +251,30 @@ const dryAdj = calculateDrySoilFrequencyAdjustment(7, 10, 2);
 ok('dry adjustment −1 day at 2 signals', dryAdj.summerDelta === -1);
 ok('dry adjustment floor', calculateDrySoilFrequencyAdjustment(3, 4, 10).summerDays === 3);
 ok('dry winter floor', calculateDrySoilFrequencyAdjustment(3, 4, 10).winterDays === 4);
+
+console.log('\n=== Дата отображения полива ===');
+ok(
+  'completed → день из completedAt, не дата графика',
+  wateringDisplayDate({
+    scheduledDate: addDaysIso(today, -5),
+    status: 'completed',
+    completedAt: `${today}T12:00:00.000Z`
+  }) === today
+);
+ok(
+  'planned → дата графика',
+  wateringDisplayDate({
+    scheduledDate: addDaysIso(today, 3),
+    status: 'planned'
+  }) === addDaysIso(today, 3)
+);
+
+console.log('\n=== Окно просрочки ===');
+const maxOverdueKeepDays = 2;
+ok('сегодня не stale', daysBetween(today, today) <= maxOverdueKeepDays);
+ok('вчера не stale', daysBetween(addDaysIso(today, -1), today) <= maxOverdueKeepDays);
+ok('2 дня назад не stale', daysBetween(addDaysIso(today, -2), today) <= maxOverdueKeepDays);
+ok('3 дня назад stale', daysBetween(addDaysIso(today, -3), today) > maxOverdueKeepDays);
 
 console.log(`\n=== Итого: ${passed} passed, ${failed} failed ===\n`);
 process.exit(failed > 0 ? 1 : 0);

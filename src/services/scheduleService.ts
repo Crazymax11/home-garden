@@ -8,12 +8,14 @@ import type {
 import {
   addDaysIso,
   compareIsoDate,
+  daysBetween,
   isIsoAfter,
   isIsoBefore,
   isIsoSameOrAfter,
   isIsoSameOrBefore,
   makeId,
   nowIso,
+  toIsoDate,
   todayIso
 } from './dateService';
 import { resolvePlantFrequencyOnDate } from './plantWateringUtils';
@@ -49,11 +51,71 @@ import {
   upsertWateringEvent
 } from './storageService';
 
+/** Сколько дней просроченный полив ещё «тянется» как актуальный. Дальше — просто пропуск. */
+export const MAX_OVERDUE_KEEP_DAYS = 2;
+export const STALE_OVERDUE_NOTE = 'Просрочено более 2 дней — пропущено';
+export const WATERED_OVERDUE_CLOSE_NOTE = 'Закрыто при фактическом поливе';
+
 interface Segment {
   effectiveFromDate: string;
   startDate: string;
   frequencyDays: number;
   wateringVolume: string;
+}
+
+/** Просрочка больше MAX_OVERDUE_KEEP_DAYS дней — слот уже не актуален. */
+export function isStaleOverdue(scheduledDate: string, today: string = todayIso()): boolean {
+  return daysBetween(scheduledDate, today) > MAX_OVERDUE_KEEP_DAYS;
+}
+
+/**
+ * Закрывает planned-слоты старше окна просрочки, чтобы они не висели вечно в «пора полить».
+ * Следующий полив остаётся по обычному интервалу календаря.
+ */
+export async function expireStaleOverdueWaterings(
+  today: string = todayIso()
+): Promise<number> {
+  const [plants, events, changes] = await Promise.all([
+    listPlants(),
+    listWateringEvents(),
+    listScheduleChanges()
+  ]);
+
+  const now = nowIso();
+  let closed = 0;
+
+  for (const plant of plants) {
+    const plantChanges = changes.filter((change) => change.plantId === plant.id);
+    const plantEvents = events.filter((event) => event.plantId === plant.id);
+    const occurrences = generatePlantOccurrences(
+      plant,
+      plantChanges,
+      plantEvents,
+      '1900-01-01',
+      today
+    );
+
+    for (const occurrence of occurrences) {
+      if (occurrence.status !== 'planned' || !isStaleOverdue(occurrence.scheduledDate, today)) {
+        continue;
+      }
+
+      const existing = await getWateringEventByPlantDate(plant.id, occurrence.scheduledDate);
+      await upsertWateringEvent({
+        id: existing?.id ?? makeId('watering'),
+        plantId: plant.id,
+        scheduledDate: occurrence.scheduledDate,
+        status: 'skipped',
+        source: existing?.source ?? 'generated',
+        note: STALE_OVERDUE_NOTE,
+        createdAt: existing?.createdAt ?? now,
+        updatedAt: now
+      });
+      closed += 1;
+    }
+  }
+
+  return closed;
 }
 
 export async function getUpcomingWaterings(
@@ -273,38 +335,11 @@ export async function applySoilCheck(
     recentSignalCount: 0
   };
 
-  const dueEvents = (await getDueWaterings(today)).filter((event) => event.plantId === plantId);
   const wateringNote = assessment.wasEarly ? DRY_SOIL_EARLY_NOTE : undefined;
 
-  if (dueEvents.length > 0) {
-    const overdue = dueEvents.filter((event) => event.scheduledDate < today);
-    const dueToday = dueEvents.filter((event) => event.scheduledDate === today);
-
-    // Просроченные слоты закрываем как пропуск — один реальный полив = сегодня.
-    for (const event of overdue) {
-      const existing = await getWateringEventByPlantDate(plantId, event.scheduledDate);
-      await upsertWateringEvent({
-        id: existing?.id ?? makeId('watering'),
-        plantId,
-        scheduledDate: event.scheduledDate,
-        status: 'skipped',
-        source: existing?.source ?? 'generated',
-        note: 'Закрыто при фактическом поливе',
-        createdAt: existing?.createdAt ?? nowIso(),
-        updatedAt: nowIso()
-      });
-    }
-
-    if (dueToday.length > 0) {
-      for (const event of dueToday) {
-        await persistWatered(plantId, event.scheduledDate, { note: wateringNote });
-      }
-    } else {
-      await persistWatered(plantId, today, { note: wateringNote });
-    }
-  } else {
-    await persistWatered(plantId, today, { note: wateringNote });
-  }
+  // Один фактический полив = сегодня. Просроченные слоты графика только закрываем.
+  await closeOverdueSlotsOnWatering(plantId, today);
+  await persistWatered(plantId, today, { note: wateringNote });
 
   if (assessment.wasEarly) {
     const plantEvents = await listWateringEventsForPlant(plantId);
@@ -348,6 +383,46 @@ export async function applyScheduleChange(
   input: ScheduleChangeInput
 ): Promise<ScheduleChange> {
   return saveScheduleChange(input);
+}
+
+/** Закрывает просроченные planned-слоты и чинит ложные «полито» на прошлых датах. */
+async function closeOverdueSlotsOnWatering(plantId: string, today: string): Promise<void> {
+  const now = nowIso();
+  const dueEvents = (await getDueWaterings(today)).filter((event) => event.plantId === plantId);
+  const overduePlanned = dueEvents.filter((event) => event.scheduledDate < today);
+
+  for (const event of overduePlanned) {
+    const existing = await getWateringEventByPlantDate(plantId, event.scheduledDate);
+    await upsertWateringEvent({
+      id: existing?.id ?? makeId('watering'),
+      plantId,
+      scheduledDate: event.scheduledDate,
+      status: 'skipped',
+      source: existing?.source ?? 'generated',
+      note: WATERED_OVERDUE_CLOSE_NOTE,
+      createdAt: existing?.createdAt ?? now,
+      updatedAt: now
+    });
+  }
+
+  // Старый баг мог пометить просрочку как «полито» — переносим факт на сегодня ниже,
+  // а прошлую дату оставляем как закрытый слот, не как полив.
+  const persisted = await listWateringEventsForPlant(plantId);
+  for (const event of persisted) {
+    if (event.scheduledDate >= today || event.status !== 'completed') {
+      continue;
+    }
+    if (!event.completedAt || toIsoDate(new Date(event.completedAt)) !== today) {
+      continue;
+    }
+    await upsertWateringEvent({
+      ...event,
+      status: 'skipped',
+      completedAt: undefined,
+      note: WATERED_OVERDUE_CLOSE_NOTE,
+      updatedAt: now
+    });
+  }
 }
 
 export async function getPlantHistory(plantId: string): Promise<WateringOccurrence[]> {

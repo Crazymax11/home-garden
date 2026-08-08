@@ -86,6 +86,18 @@ export function formatDisplayDate(value: string): string {
   return format(parseIsoDate(value), 'd MMMM yyyy', { locale: ru });
 }
 
+/** Календарный день фактического полива (локальный), иначе дата по графику. */
+export function wateringDisplayDate(event: {
+  scheduledDate: string;
+  status: string;
+  completedAt?: string;
+}): string {
+  if (event.status === 'completed' && event.completedAt) {
+    return toIsoDate(new Date(event.completedAt));
+  }
+  return event.scheduledDate;
+}
+
 /** «7 августа» — день и месяц без года. */
 export function formatDayMonth(value: string): string {
   return format(parseIsoDate(value), 'd MMMM', { locale: ru });

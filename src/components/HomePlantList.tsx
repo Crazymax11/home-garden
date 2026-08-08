@@ -1,6 +1,7 @@
 import type { Plant } from '../types/watering';
-import { daysBetween, formatDayMonth, todayIso } from '../services/dateService';
+import { addDaysIso, daysBetween, formatDayMonth, todayIso } from '../services/dateService';
 import { getPlantDisplayImage } from '../services/plantProblemService';
+import { MAX_OVERDUE_KEEP_DAYS } from '../services/scheduleService';
 import { resolveSoilDrynessTarget, SOIL_DRYNESS_TARGET_LABELS } from '../services/soilMoistureService';
 import { EmptyState } from './EmptyState';
 import { PlantImage } from './PlantImage';
@@ -132,7 +133,11 @@ export function HomePlantList({
         <div className="list">
           {sorted.map((plant) => {
             const schedule = scheduleByPlantId[plant.id];
-            const isOverdue = Boolean(schedule && schedule.scheduledDate < today);
+            const isOverdue = Boolean(
+              schedule &&
+                schedule.scheduledDate < today &&
+                schedule.scheduledDate >= addDaysIso(today, -MAX_OVERDUE_KEEP_DAYS)
+            );
             const isDueToday = Boolean(schedule && schedule.scheduledDate <= today);
             const room = primaryRoom(plant.place);
             const target = resolveSoilDrynessTarget(plant);

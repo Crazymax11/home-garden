@@ -1,6 +1,7 @@
 import type { Plant, WateringOccurrence } from '../types/watering';
-import { formatDisplayDate } from '../services/dateService';
+import { formatDisplayDate, wateringDisplayDate } from '../services/dateService';
 import { wateringStatusLabel } from '../services/labels';
+import { WATERED_OVERDUE_CLOSE_NOTE } from '../services/scheduleService';
 import { EmptyState } from './EmptyState';
 
 interface PlantHistoryProps {
@@ -18,21 +19,25 @@ export function PlantHistory({ plant, history }: PlantHistoryProps) {
     );
   }
 
+  const visibleHistory = history.filter(
+    (event) => !(event.status === 'skipped' && event.note === WATERED_OVERDUE_CLOSE_NOTE)
+  );
+
   return (
     <section className="card">
       <h2>История: {plant.name}</h2>
-      {history.length === 0 ? (
+      {visibleHistory.length === 0 ? (
         <EmptyState
           title="Истории пока нет"
           description="История появится после построения расписания или отметки полива."
         />
       ) : (
         <div className="list">
-          {history.map((event) => (
+          {visibleHistory.map((event) => (
             <article className="list-item" key={`${event.id}-${event.scheduledDate}`}>
               <header>
                 <div>
-                  <h3>{formatDisplayDate(event.scheduledDate)}</h3>
+                  <h3>{formatDisplayDate(wateringDisplayDate(event))}</h3>
                   <p className="muted">
                     {event.place} - {event.wateringVolume}
                   </p>

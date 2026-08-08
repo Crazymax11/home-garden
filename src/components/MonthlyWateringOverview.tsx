@@ -8,9 +8,14 @@ import {
   formatMonthTitle,
   parseIsoDate,
   startOfMonthIso,
-  todayIso
+  todayIso,
+  wateringDisplayDate
 } from '../services/dateService';
 import { wateringStatusLabel } from '../services/labels';
+import {
+  STALE_OVERDUE_NOTE,
+  WATERED_OVERDUE_CLOSE_NOTE
+} from '../services/scheduleService';
 
 interface MonthlyWateringOverviewProps {
   events: WateringOccurrence[];
@@ -19,6 +24,13 @@ interface MonthlyWateringOverviewProps {
 }
 
 const weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+
+function isHiddenAutoSkip(event: WateringOccurrence): boolean {
+  return (
+    event.status === 'skipped' &&
+    (event.note === WATERED_OVERDUE_CLOSE_NOTE || event.note === STALE_OVERDUE_NOTE)
+  );
+}
 
 export function MonthlyWateringOverview({
   events,
@@ -37,8 +49,12 @@ export function MonthlyWateringOverview({
 
   const eventsByDate = useMemo(() => {
     return events.reduce<Record<string, WateringOccurrence[]>>((groups, event) => {
-      groups[event.scheduledDate] ||= [];
-      groups[event.scheduledDate].push(event);
+      if (isHiddenAutoSkip(event)) {
+        return groups;
+      }
+      const dateKey = wateringDisplayDate(event);
+      groups[dateKey] ||= [];
+      groups[dateKey].push(event);
       return groups;
     }, {});
   }, [events]);

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { MonthlyWateringOverview } from '../components/MonthlyWateringOverview';
 import { endOfMonthIso, startOfMonthIso, todayIso } from '../services/dateService';
-import { getUpcomingWaterings } from '../services/scheduleService';
+import { expireStaleOverdueWaterings, getUpcomingWaterings } from '../services/scheduleService';
 import type { WateringOccurrence } from '../types/watering';
 
 export function CalendarPage() {
@@ -10,7 +10,10 @@ export function CalendarPage() {
   const [monthEvents, setMonthEvents] = useState<WateringOccurrence[]>([]);
 
   useEffect(() => {
-    void getUpcomingWaterings(monthStart, endOfMonthIso(monthStart)).then(setMonthEvents);
+    void (async () => {
+      await expireStaleOverdueWaterings();
+      setMonthEvents(await getUpcomingWaterings(monthStart, endOfMonthIso(monthStart)));
+    })();
   }, [monthStart]);
 
   return (

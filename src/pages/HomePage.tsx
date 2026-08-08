@@ -6,7 +6,7 @@ import { PlantCard } from '../components/PlantCard';
 import { addDaysIso, todayIso } from '../services/dateService';
 import { syncWateringReminders } from '../services/notificationService';
 import { getNotificationSettings } from '../services/notificationSettingsService';
-import { getPlantHistory, getUpcomingWaterings } from '../services/scheduleService';
+import { expireStaleOverdueWaterings, getPlantHistory, getUpcomingWaterings } from '../services/scheduleService';
 import { archivePlant, listPlants } from '../services/storageService';
 import type { Plant, WateringOccurrence } from '../types/watering';
 
@@ -20,6 +20,7 @@ export function HomePage() {
 
   async function refresh() {
     const today = todayIso();
+    await expireStaleOverdueWaterings(today);
     const [loadedPlants, upcoming] = await Promise.all([
       listPlants(),
       getUpcomingWaterings('1900-01-01', addDaysIso(today, 90))

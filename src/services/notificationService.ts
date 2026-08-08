@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { addDaysIso, todayIso } from './dateService';
-import { getDueWaterings, getUpcomingWaterings } from './scheduleService';
+import { expireStaleOverdueWaterings, getDueWaterings, getUpcomingWaterings } from './scheduleService';
 import {
   DEFAULT_NOTIFICATION_HOUR,
   getNotificationSettings,
@@ -75,6 +75,7 @@ export async function syncWateringReminders(
 
   const hour = hourOverride ?? settings.hour;
   const today = todayIso();
+  await expireStaleOverdueWaterings(today);
   const endDate = addDaysIso(today, REMINDER_LOOKAHEAD_DAYS);
   const [upcoming, due] = await Promise.all([
     getUpcomingWaterings(today, endDate),
